@@ -6,6 +6,21 @@ const path = require('path');
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
 
+/* الجذر اللي الصفحة هتتنشر عليه، والعنوان النهائي بتاعها */
+const BASE = (process.env.BASE || '/serag-portfolio/').replace(/\/?$/, '/');
+const SITE_URL = (process.env.SITE_URL || 'https://seragsayed.github.io/serag-portfolio').replace(/\/$/, '');
+
+/* كل الروابط المطلقة تتحول للجذر الجديد، والروابط القديمة تتحدث للعنوان النهائي */
+function rebase(s) {
+  s = s.replace(/https:\/\/serag-sayed\.netlify\.app/g, SITE_URL);
+  s = s.replace(/https:\/\/serag-sayed\.surge\.sh/g, SITE_URL);
+  if (BASE !== '/') {
+    s = s.replace(/(=")\/(?!\/)/g, '$1' + BASE);
+    s = s.replace(/url\(\s*\//g, 'url(' + BASE);
+  }
+  return s;
+}
+
 function readJSON(p) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'content', p), 'utf8'));
 }
@@ -188,16 +203,36 @@ html = html.replace(/(<div class="work" data-work="best">)[\s\S]*?(<\/div>)/,
 });
 
 /* ---------- الإخراج ---------- */
+const invoiceHtml = rebase(fs.readFileSync(path.join(ROOT, 'assets', 'invoice.html'), 'utf8'));
+html = rebase(html);
+
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(OUT, 'img'));
 copyDir(path.join(ROOT, 'assets', 'fonts'), path.join(OUT, 'fonts'));
-for (const f of ['favicon.svg', 'og.png', 'invoice.html', 'qr-instapay.png', 'sitemap.xml', 'robots.txt']) {
+for (const f of ['favicon.svg', 'og.png', 'qr-instapay.png']) {
   fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, f));
 }
+fs.writeFileSync(path.join(OUT, 'invoice.html'), invoiceHtml, 'utf8');
+fs.mkdirSync(path.join(OUT, 'invoice'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'invoice', 'index.html'), invoiceHtml, 'utf8');
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '', 'utf8');
+
+fs.writeFileSync(path.join(OUT, 'robots.txt'),
+  'User-agent: *\nAllow: /\n\nSitemap: ' + SITE_URL + '/sitemap.xml\n', 'utf8');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  '  <url>\n    <loc>' + SITE_URL + '/</loc>\n    <lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n' +
+  '  <url>\n    <loc>' + SITE_URL + '/invoice.html</loc>\n    <lastmod>' + new Date().toISOString().slice(0, 10) + '</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>\n' +
+  '</urlset>\n', 'utf8');
+
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+fs.writeFileSync(path.join(OUT, 'admin', 'index.html'),
+  rebase(fs.readFileSync(path.join(ROOT, 'admin', 'index.html'), 'utf8')), 'utf8');
 
+console.log('base', BASE, '| site', SITE_URL);
 console.log('built dist/index.html', (html.length / 1024).toFixed(1) + ' KB',
   '| figures:', (html.match(/<figure>/g) || []).length,
   '| price rows:', (html.match(/class="row"/g) || []).length);
