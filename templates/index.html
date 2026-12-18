@@ -65,10 +65,14 @@ h1 em{font-style:normal;color:var(--accent)}
 /* الصورة العريضة اللي بتفصل أول الصفحة عن الشغل */
 html{overflow-x:clip}
 .wide{position:relative;width:100vw;margin-inline:calc((100% - 100vw) / 2);margin-block:34px 0;padding:0;height:clamp(200px,31vw,430px);overflow:hidden;background:var(--paper)}
-.wide img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:70% 50%;
-  transform:translate3d(0,0,0) scale(1.02);will-change:transform}
+.wide-track{position:absolute;inset:0;transform:translate3d(0,0,0) scale(1.02);will-change:transform}
+.wide picture{position:absolute;inset:0;display:block}
+.wide img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:70% 50%}
+.wide .wide-b{opacity:0;transition:opacity 1s linear}
+.wide.alt .wide-b{opacity:1}
 @media (max-width:640px){.wide{height:46vw;margin-block:22px 0}}
-@media (prefers-reduced-motion:reduce){.wide img{transform:none!important;will-change:auto}}
+@media (prefers-reduced-motion:reduce){.wide-track{transform:none!important;will-change:auto}
+  .wide .wide-b{display:none;transition:none}}
 
 /* sections */
 section{padding:40px 0 0}
@@ -256,10 +260,16 @@ html{scroll-behavior:smooth}
   </div>
 
   <section class="wide" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="/img/wide-hero.webp">
-      <img src="/img/wide-hero.jpg" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
-    </picture>
+    <div class="wide-track">
+      <picture class="wide-a">
+        <source type="image/webp" srcset="/img/wide-hero-1200.webp 1200w, /img/wide-hero.webp 2400w" sizes="100vw">
+        <img src="/img/wide-hero.jpg" srcset="/img/wide-hero-1200.jpg 1200w, /img/wide-hero.jpg 2400w" sizes="100vw" alt="" width="2400" height="900" decoding="async" fetchpriority="high">
+      </picture>
+      <picture class="wide-b">
+        <source type="image/webp" data-srcset="/img/wide-under-1200.webp 1200w, /img/wide-under.webp 2400w" sizes="100vw">
+        <img alt="" width="2400" height="900" decoding="async" data-src="/img/wide-under.jpg" data-srcset="/img/wide-under-1200.jpg 1200w, /img/wide-under.jpg 2400w" sizes="100vw">
+      </picture>
+    </div>
   </section>
 
   <section id="best">
@@ -774,8 +784,10 @@ document.querySelectorAll('.copy').forEach(function(b){
 <script>
 (function(){
   var sec=document.querySelector('.wide'); if(!sec) return;
-  var img=sec.querySelector('img'); if(!img) return;
+  var track=sec.querySelector('.wide-track')||sec;
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 1) حركة بسيطة مع الاسكرول على الصورتين مع بعض */
   var ticking=false, active=false;
   function draw(){
     ticking=false;
@@ -783,18 +795,54 @@ document.querySelectorAll('.copy').forEach(function(b){
     var vh=window.innerHeight||0;
     var p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);
     if(p>1)p=1; if(p<-1)p=-1;
-    img.style.transform='translate3d(0,'+(p*-26).toFixed(1)+'px,0) scale(1.06)';
+    track.style.transform='translate3d(0,'+(p*-26).toFixed(1)+'px,0) scale(1.06)';
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(draw); } }
-  function start(){ if(active||mq.matches) return; active=true; draw();
+  function startMotion(){ if(active||mq.matches) return; active=true; draw();
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll,{passive:true}); }
-  function stop(){ if(!active) return; active=false;
+  function stopMotion(){ if(!active) return; active=false;
     window.removeEventListener('scroll',onScroll);
     window.removeEventListener('resize',onScroll);
-    img.style.transform=''; }
-  if(mq.matches){ img.style.transform=''; } else { start(); }
-  if(mq.addEventListener){ mq.addEventListener('change',function(){ if(mq.matches){ stop(); } else { start(); } }); }
+    track.style.transform=''; }
+
+  /* 2) تقليب الصورتين: الصورة التانية بتتحمّل بعد ما الصفحة تخلص،
+        ولو لسه مجاتش بنسيب اللي ظاهر زي ما هو */
+  var b=sec.querySelector('.wide-b');
+  var bimg=b?b.querySelector('img'):null;
+  var bsrc=b?b.querySelector('source'):null;
+  var HOLD=6000, timer=null, inView=true, started=false;
+  function loadSecond(){
+    if(!bimg||started||mq.matches) return;
+    started=true;
+    if(bsrc&&bsrc.getAttribute('data-srcset')) bsrc.srcset=bsrc.getAttribute('data-srcset');
+    if(bimg.getAttribute('data-srcset')) bimg.srcset=bimg.getAttribute('data-srcset');
+    if(bimg.getAttribute('data-src')) bimg.src=bimg.getAttribute('data-src');
+  }
+  function secondReady(){ return !!(bimg&&bimg.complete&&bimg.naturalWidth>0); }
+  function tick(){
+    if(mq.matches||!inView||!secondReady()) return;
+    sec.classList.toggle('alt');
+  }
+  function schedule(){ if(timer||mq.matches) return; timer=setInterval(tick,HOLD); }
+  function unschedule(){ if(timer){ clearInterval(timer); timer=null; } }
+  function boot(){ loadSecond(); if(!mq.matches) schedule(); }
+
+  if(document.readyState==='complete'){ boot(); }
+  else { window.addEventListener('load',boot,{once:true}); }
+
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ inView=es[0].isIntersecting; },{threshold:0}).observe(sec);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ unschedule(); } else if(secondReady()||started){ schedule(); }
+  });
+
+  if(mq.matches){ track.style.transform=''; } else { startMotion(); }
+  if(mq.addEventListener){ mq.addEventListener('change',function(){
+    if(mq.matches){ stopMotion(); unschedule(); sec.classList.remove('alt'); }
+    else { startMotion(); schedule(); }
+  }); }
 })();
 </script>
 </body>
