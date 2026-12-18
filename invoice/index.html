@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>استخرج فاتورتك — سراج سيد</title>
+<meta name="description" content="اكتب بياناتك واختار الخدمة من أسعار الصفحة، وهتطلعلك فاتورة جاهزة للطباعة أو التنزيل PDF.">
+<meta name="theme-color" content="#FBF8F2">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/serag-portfolio/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/serag-portfolio/fonts/cairo-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/serag-portfolio/fonts/cairo-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/serag-portfolio/fonts/cairo-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/serag-portfolio/fonts/cairo-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/serag-portfolio/fonts/cairo-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/serag-portfolio/fonts/cairo-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(/serag-portfolio/fonts/cairo-800-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(/serag-portfolio/fonts/cairo-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{
+  --paper:#FBF8F2; --ink:#16150F; --muted:#6C6A5F; --line:#E7E0D2; --accent:#0F5B4A; --accent-soft:#E3EEE8;
+  --max:1040px; --pad:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{
+  touch-action:manipulation;
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.7;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 0}
+.brand{font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.2px}
+.back{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,5.6vw,30px);font-weight:800;line-height:1.35;letter-spacing:-.5px;margin-top:22px}
+.sub{font-size:clamp(14px,3.9vw,16px);color:var(--muted);margin-top:8px;max-width:46em}
+.grid{display:block;margin-top:22px}
+@media(min-width:900px){
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+  .preview{position:sticky;top:16px}
+}
+
+/* form */
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.field{display:block;margin-bottom:14px}
+.field > span{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.req{color:#B3261E}
+input,select,textarea{
+  width:100%;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  appearance:none;-webkit-appearance:none;
+}
+select{background-image:none}
+textarea{resize:vertical;line-height:1.6;font-weight:400}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amt-hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+@media(min-width:560px){.row3{grid-template-columns:1fr 1fr 1fr}}
+
+.steps{list-style:none;counter-reset:s;margin:6px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.steps li{counter-increment:s;position:relative;padding-right:30px;font-size:13.5px;color:var(--muted);margin-bottom:8px;line-height:1.6}
+.steps li::before{
+  content:counter(s);position:absolute;right:0;top:1px;width:21px;height:21px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;
+  display:grid;place-items:center;
+}
+.approve-line{margin-top:14px;font-size:13.5px;line-height:1.65;font-weight:700;color:var(--ink);
+  background:var(--accent-soft);border-radius:12px;padding:11px 13px}
+.code-err{margin-top:6px;font-size:12.5px;font-weight:800;color:#B3261E}
+.qrbox{grid-column:1 / -1;display:flex;align-items:center;gap:14px;border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.qrbox img{width:104px;height:104px;flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.qrcap{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.7}
+.sh-det{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.sh-det .d{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper)}
+.sh-det .d span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.sh-det .d b{font-size:11.5px;font-weight:700}
+.sh-terms{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sh-terms .lbl{margin-bottom:2px}
+.sh-terms ul{list-style:none;margin:0;padding:0}
+.sh-terms li{font-size:11.5px;line-height:1.75;padding-right:13px;position:relative;color:var(--ink)}
+.sh-terms li::before{content:'•';position:absolute;right:0;color:var(--accent);font-weight:800}
+.qrsteps{min-width:0}
+.qrsteps ol{margin:4px 0 0;padding-right:16px}
+.qrsteps li{font-size:11.5px;line-height:1.75;color:var(--ink)}
+.sh-sign{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  border-top:1px dashed var(--line);padding-top:14px}
+.sh-sign b{font-size:15px;font-weight:800;color:var(--accent);font-style:italic}
+@media print{
+  .sheet{padding:10mm 0 0}
+  .sh-t td{padding:13px 8px}
+  .sh-det{margin-top:18px}
+  .sh-det .d{padding:10px 12px}
+  .sh-terms{margin-top:18px;padding:14px 16px}
+  .sh-terms li{line-height:1.95}
+  .sh-pay{margin-top:20px;padding:16px}
+  .qrbox{padding-top:14px;margin-top:10px}
+  .sh-foot{margin-top:16px}
+}
+.field > .field-err{display:none;margin-top:6px;margin-bottom:0;font-size:12px;font-weight:700;color:#B3261E;line-height:1.5}
+.field.bad > .field-err{display:block}
+.field.bad input,.field.bad select{border-color:#B3261E;background:#FDF3F2}
+.field.bad input:focus,.field.bad select:focus{outline-color:#B3261E;background:#FDF3F2}
+.req-err{margin-top:14px;font-size:13px;font-weight:800;color:#B3261E;text-align:center}
+.needcode{margin-top:16px}
+.needcode-t{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.askcode{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;
+  border:1px solid var(--line);border-radius:10px;padding:7px 14px;line-height:1.4;background:transparent}
+.askcode:hover,.askcode:focus-visible{color:var(--accent);border-color:var(--accent)}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3;overflow:hidden}
+.wm span{transform:rotate(-22deg);font-size:clamp(26px,8.5vw,54px);font-weight:800;color:rgba(15,91,74,.13);
+  border:3px solid rgba(15,91,74,.13);border-radius:14px;padding:4px 20px;letter-spacing:2px;white-space:nowrap}
+body.ok .wm{display:none}
+.actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+@media(min-width:520px){.actions{grid-template-columns:1fr 1fr}}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:15px;font-weight:800;
+  border:0;border-radius:14px;padding:14px 16px;cursor:pointer;text-decoration:none;
+}
+.btn-print{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(15,91,74,.18)}
+.btn-print[disabled]{background:#D8D3C6;color:#8B8778;box-shadow:none;cursor:not-allowed}
+.btn-print.locked{background:#D8D3C6;color:#8B8778;box-shadow:none}
+.btn-wa{background:#fff;color:var(--accent);border:1px solid var(--line)}
+.btn-wa svg{width:17px;height:17px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+.hint.on{color:var(--accent);font-weight:700}
+
+/* invoice sheet */
+.preview{margin-top:20px}
+.sheet{
+  position:relative;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;
+  box-shadow:0 10px 30px rgba(22,21,15,.06);
+}
+.sh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:2px solid var(--accent);padding-bottom:14px}
+.sh-name{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.sh-role{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sh-contact{font-size:12.5px;color:var(--muted);margin-top:6px}
+.sh-meta{text-align:left;min-width:150px}
+.sh-title{font-size:16px;font-weight:800;color:var(--accent);letter-spacing:.4px}
+.sh-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.sh-row b{color:var(--ink);font-weight:700}
+.sh-bill{margin-top:14px}
+.lbl{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.2px}
+.client{font-size:15px;font-weight:800;margin-top:3px;min-height:22px}
+.sh-t{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}
+.sh-t th{
+  background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;text-align:right;
+  padding:8px 8px;border-bottom:1px solid var(--line);
+}
+.sh-t th:nth-child(2),.sh-t td:nth-child(2){text-align:center;width:64px}
+.sh-t td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sh-t td b{display:block;font-weight:800}
+.sh-t td small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.sh-t .num{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700}
+.m-lines{display:none}
+@media(max-width:559px){
+  .sh-t{display:none}
+  .m-lines{display:block;margin-top:14px}
+  .m-line{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .m-name{display:block;font-size:13.5px;font-weight:800}
+  .m-sub{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+  .m-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;margin-top:7px;color:var(--muted)}
+  .m-meta b{direction:ltr;unicode-bidi:isolate;color:var(--ink);font-weight:700}
+}
+.sh-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.sh-total span{font-size:13px;font-weight:700;color:var(--muted)}
+.sh-total b{font-size:17px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.sh-notes{margin-top:12px;font-size:12.5px;color:var(--ink)}
+.sh-notes div{margin-top:3px;white-space:pre-wrap}
+.sh-pay{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sh-pay{display:none}
+body.ok .sh-pay{display:block}
+.pay-h{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.pay-grid > div{min-width:0}
+@media(max-width:520px){.pay-grid{grid-template-columns:1fr;gap:8px}}
+.pay-grid b{display:block;font-size:12px;font-weight:700;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;text-align:right}
+.pay-grid .wide{grid-column:1 / -1}
+.pay-grid .wide b{font-size:12.5px}
+.sh-foot{margin-top:14px;font-size:11.5px;color:var(--muted);text-align:center;border-top:1px solid var(--line);padding-top:10px}
+
+.foot{font-size:12.5px;color:var(--muted);text-align:center;padding:26px 0 34px}
+
+/* print: only the invoice */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}
+  .top,h1,.sub,.panel,.foot{display:none!important}
+  .grid{display:block!important;margin:0}
+  .preview{margin:0;position:static}
+  .sheet{border:0;border-radius:0;box-shadow:none;padding:0;background:#fff}
+  .sh-pay,.sh-total,.sh-t{border-color:#ccc}
+  .sh-t th{background:#E3EEE8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .m-lines{display:none!important}
+  .sh-t{display:table!important}
+  .wm{display:none!important}
+  body:not(.ok) .preview,body:not(.ok) .panel,body:not(.ok) h1,body:not(.ok) .sub,body:not(.ok) .top{display:none!important}
+  body:not(.ok) main::after{content:'الفاتورة غير معتمدة — محتاجة كود الموافقة.';display:block;padding:18px;
+    font-size:16px;font-weight:700;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="brand" href="/serag-portfolio/">سراج سيد</a>
+  <a class="back" href="/serag-portfolio/">رجوع للصفحة</a>
+</header>
+
+<main class="wrap">
+  <h1>استخرج فاتورتك</h1>
+  <p class="sub">اكتب اسمك، اختار الخدمة من أسعار الصفحة، والفاتورة بتتحدّث لوحدها. الطباعة بتتفتح بعد ما تعلّم إنك حوّلت وبعتّ سكرين شوت التحويل.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <form id="f" autocomplete="off" novalidate>
+        <label class="field">
+          <span>اسم العميل <span class="req">*</span></span>
+          <input id="name" type="text" placeholder="اسمك أو اسم الشركة" maxlength="80">
+          <span class="field-err">كمّل البيانات دي الأول عشان تقدر تطبع</span>
+        </label>
+
+        <div class="row3">
+          <label class="field">
+            <span>العملة</span>
+            <select id="cur">
+              <option value="eg">جنيه مصري</option>
+              <option value="kw">دينار كويتي</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>الكمية</span>
+            <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <span class="field-err">كمّل البيانات دي الأول عشان تقدر تطبع</span>
+          </label>
+          <label class="field">
+            <span>المبلغ الإجمالي المتفق عليه&nbsp;<span class="req">*</span></span>
+            <input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+            <span class="field-err">كمّل البيانات دي الأول عشان تقدر تطبع</span>
+          </label>
+        </div>
+        <p class="amt-hint">اكتب المبلغ اللي حوّلته بالظبط.</p>
+
+        <label class="field">
+          <span>الخدمة</span>
+          <select id="svc"></select>
+        </label>
+
+        <label class="field">
+          <span>طريقة التحويل</span>
+          <select id="payway">
+            <option value="إنستا باي">إنستا باي</option>
+            <option value="فودافون كاش">فودافون كاش</option>
+            <option value="تحويل بنكي">تحويل بنكي</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>ملاحظات (اختياري)</span>
+          <textarea id="notes" rows="2" maxlength="300" placeholder="أي تفاصيل تحب تظهر على الفاتورة"></textarea>
+        </label>
+      </form>
+
+      <ol class="steps">
+        <li>حوّل المبلغ على إنستا باي أو فودافون كاش — البيانات تحت في الفاتورة.</li>
+        <li>ابعت طلب الفاتورة على واتساب ومعاه سكرين شوت التحويل.</li>
+        <li>استنى كود الموافقة واكتبه تحت، وبعدها اطبع.</li>
+      </ol>
+
+      <p class="approve-line">ابعت طلب الفاتورة على واتساب ومعاه سكرين شوت التحويل. مش هتقدر تطبع غير لما يوصلك كود الموافقة.</p>
+
+      <div class="needcode">
+        <p class="needcode-t">مش معاك الكود؟</p>
+        <a id="askcode" class="askcode" href="https://wa.me/201055937072" target="_blank" rel="noopener">اطلب كود فاتورة</a>
+      </div>
+
+      <label class="field" style="margin-top:12px">
+        <span>كود الموافقة</span>
+        <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="اكتب الكود هنا">
+        <span class="field-err">كمّل البيانات دي الأول عشان تقدر تطبع</span>
+      </label>
+      <p class="code-err" id="codeErr" hidden>الكود غلط</p>
+
+      <p class="req-err" id="reqErr" hidden>فيه بيانات ناقصة تحتاج تتكمل.</p>
+
+      <div class="actions">
+        <button id="print" class="btn btn-print" type="button">اطبع / نزّل PDF</button>
+        <a id="wa" class="btn btn-wa" href="https://wa.me/201055937072" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.29L2 22l4.99-1.66a9.8 9.8 0 0 0 5.05 1.4c5.44 0 9.84-4.4 9.84-9.84C21.88 6.4 17.48 2 12.04 2zm5.7 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.9-2.43-1.14-3.94-3.7-4.06-3.87-.12-.17-.96-1.35-.92-2.55.04-1.2.68-1.77.92-2.02.24-.24.5-.3.68-.3h.48c.15 0 .36-.06.55.44.2.5.68 1.75.74 1.87.06.12.1.27.02.43-.08.17-.42.63-.62.85-.12.14-.27.28-.1.56.17.28.74 1.22 1.6 1.98 1.1.98 1.68 1.14 1.93 1.24.24.1.4.08.55-.06.15-.14.65-.72.83-.97.17-.24.34-.2.56-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28z"/></svg>
+          ابعت التفاصيل على واتساب
+        </a>
+      </div>
+      <p class="hint" id="hint">الزرار بيتفتح بعد ما تكتب اسمك والكود.</p>
+    </section>
+
+    <section class="preview" aria-live="polite">
+      <div class="sheet" id="sheet">
+        <div class="wm" aria-hidden="true"><span>غير معتمدة</span></div>
+        <div class="sh-head">
+          <div>
+            <div class="sh-name">سراج سيد</div>
+            <div class="sh-role">تصميم سوشيال ميديا وإدارة صفحات ومحتوى</div>
+          </div>
+          <div class="sh-meta">
+            <div class="sh-title">فاتورة</div>
+            <div class="sh-row"><span>رقم الفاتورة</span><b id="inv-no" dir="ltr">—</b></div>
+            <div class="sh-row"><span>التاريخ</span><b id="inv-date" dir="ltr">—</b></div>
+          </div>
+        </div>
+
+        <div class="sh-bill">
+          <span class="lbl">فاتورة إلى</span>
+          <div class="client" id="inv-client">—</div>
+        </div>
+
+        <table class="sh-t">
+          <thead>
+            <tr><th>الخدمة</th><th>الكمية</th></tr>
+          </thead>
+          <tbody id="inv-rows"></tbody>
+        </table>
+        <div class="m-lines" id="inv-mlines"></div>
+        <div class="sh-det" id="inv-det"></div>
+
+        <div class="sh-total"><span>الإجمالي</span><b id="inv-total">—</b></div>
+
+        <div class="sh-notes" id="inv-notes-wrap" hidden>
+          <span class="lbl">ملاحظات</span>
+          <div id="inv-notes"></div>
+        </div>
+
+        <div class="sh-terms">
+          <span class="lbl">شروط مختصرة</span>
+          <ul>
+            <li>الشغل بيبدأ بعد تأكيد التحويل واستلام سكرين شوت.</li>
+            <li>العناصر الصغيرة (تصميم واحد أو كابشن): الدفع كامل قبل البدء.</li>
+            <li>الباقات واللاندنج بيدج: دفعة مقدمة 50 بالمئة قبل البدء، والباقي عند التسليم.</li>
+            <li>أي تعديلات زيادة عن المتفق عليه بتتحسب لوحدها.</li>
+          </ul>
+        </div>
+
+        <div class="sh-pay">
+          <div class="pay-h">بيانات التحويل</div>
+          <div class="pay-grid">
+            <div data-pm="إنستا باي"><span class="lbl">إنستا باي</span><b>seragsayed29@instapay</b></div>
+            <div class="qrbox" data-pm="إنستا باي">
+              <img src="/serag-portfolio/qr-instapay.png" alt="كود QR للدفع على إنستا باي">
+              <div class="qrsteps">
+                <span class="lbl">إزاي تدفع</span>
+                <ol>
+                  <li>امسح الكود بكاميرا الموبايل — هيفتح إنستا باي بالمبلغ والعنوان جاهزين.</li>
+                  <li>أكّد التحويل من التطبيق.</li>
+                  <li>ابعت سكرين شوت التحويل على واتساب.</li>
+                </ol>
+              </div>
+            </div>
+            <div data-pm="فودافون كاش"><span class="lbl">فودافون كاش</span><b>01055937072</b></div>
+            <div data-pm="تحويل بنكي" class="wide"><span class="lbl">بنك مصر — اسم صاحب الحساب</span><b>سراج سيد على جوده</b></div>
+            <div data-pm="تحويل بنكي" class="wide"><span class="lbl">IBAN</span><b>EG540002057605760333000068810</b></div>
+            <div data-pm="تحويل بنكي"><span class="lbl">رقم الحساب</span><b>5760333000068810</b></div>
+          </div>
+        </div>
+
+        <div class="sh-sign"><span class="lbl">توقيع</span><b>سراج سيد</b></div>
+
+        <div class="sh-foot">بعد التحويل ابعت سكرين شوت على واتساب، وبعدها الشغل بيبدأ.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<p class="foot wrap">سراج سيد · تصميم سوشيال ميديا ومحتوى</p>
+
+<script>
+(function(){
+  var CUR = {eg:{label:'جنيه', code:'EGP'}, kw:{label:'د.ك', code:'KWD'}};
+
+  var SVC = {
+    eg: [
+      {g:'كروت وبوستات سوشيال', n:'التصميم الواحد', min:350, max:500},
+      {g:'كروت وبوستات سوشيال', n:'12 بوست في الشهر', min:3500, max:4500},
+      {g:'إدارة صفحة ومحتوى', n:'باقة بداية، منصة واحدة', min:4000, max:5000},
+      {g:'إدارة صفحة ومحتوى', n:'باقة نمو، منصتين + ريلز', min:6000, max:8000},
+      {g:'لاندنج بيدج بسيطة', n:'الصفحة كاملة', min:3500, max:5500},
+      {g:'كتابة محتوى', n:'كابشن بوست', min:100, max:150},
+      {g:'كتابة محتوى', n:'12 كابشن في الشهر', min:1000, max:1500},
+      {g:'كتابة محتوى', n:'نصوص 5 صفحات', min:2500, max:4000},
+      {g:'كتابة محتوى', n:'مقال SEO', min:500, max:800}
+    ],
+    kw: [
+      {g:'كروت وبوستات سوشيال', n:'التصميم الواحد', min:8, max:12},
+      {g:'كروت وبوستات سوشيال', n:'12 تصميم في الشهر', min:90, max:130},
+      {g:'إدارة صفحة ومحتوى', n:'باقة بداية، منصة واحدة', min:120, max:180},
+      {g:'لاندنج بيدج بسيطة', n:'الصفحة كاملة', min:90, max:150},
+      {g:'كتابة محتوى', n:'كابشن بوست', min:4, max:6},
+      {g:'كتابة محتوى', n:'مقال SEO', min:25, max:40}
+    ]
+  };
+
+  var el = {
+    name:document.getElementById('name'),
+    cur:document.getElementById('cur'),
+    qty:document.getElementById('qty'),
+    amount:document.getElementById('amount'),
+    svc:document.getElementById('svc'),
+    notes:document.getElementById('notes'),
+    payway:document.getElementById('payway'),
+    askCode:document.getElementById('askcode'),
+    reqErr:document.getElementById('reqErr'),
+    code:document.getElementById('code'),
+    codeErr:document.getElementById('codeErr'),
+    printBtn:document.getElementById('print'),
+    wa:document.getElementById('wa'),
+    hint:document.getElementById('hint'),
+    invNo:document.getElementById('inv-no'),
+    invDate:document.getElementById('inv-date'),
+    invClient:document.getElementById('inv-client'),
+    rows:document.getElementById('inv-rows'),
+    mlines:document.getElementById('inv-mlines'),
+    total:document.getElementById('inv-total'),
+    det:document.getElementById('inv-det'),
+    notesWrap:document.getElementById('inv-notes-wrap'),
+    notesOut:document.getElementById('inv-notes')
+  };
+
+  var digits = '0123456789';
+  function fmt(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function money(min, max, curKey){
+    var u = CUR[curKey].label;
+    return (min === max) ? fmt(min) + ' ' + u : fmt(min) + '–' + fmt(max) + ' ' + u;
+  }
+  function fmtAmt(raw){
+    var t = String(raw).trim().replace(/,/g,'');
+    if(t === '') return '';
+    var n = Number(t);
+    if(!isFinite(n)) return '';
+    var parts = t.split('.');
+    var ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.length > 1 ? ip + '.' + parts[1] : ip;
+  }
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+
+  var today = new Date();
+  var stamp = String(today.getFullYear()).slice(2) + pad(today.getMonth()+1) + pad(today.getDate());
+  var serial = String(Math.floor(Math.random() * 9000) + 1000);
+  var qInv = '';
+  try{
+    qInv = (new URLSearchParams(location.search).get('inv') || '').trim().replace(/[^A-Za-z0-9\-_]/g, '').slice(0, 40);
+  }catch(e){ qInv = ''; }
+  var invNumber = qInv || ('SS-' + stamp + '-' + serial);
+  var invDate = pad(today.getDate()) + '/' + pad(today.getMonth()+1) + '/' + today.getFullYear();
+
+  el.invNo.textContent = invNumber;
+  el.invDate.textContent = invDate;
+
+  function fillServices(){
+    var key = el.cur.value;
+    var list = SVC[key];
+    var html = '', lastG = '';
+    for(var i=0;i<list.length;i++){
+      var s = list[i];
+      if(s.g !== lastG){
+        if(lastG) html += '</optgroup>';
+        html += '<optgroup label="' + s.g + '">';
+        lastG = s.g;
+      }
+      html += '<option value="' + i + '">' + s.n + ' — ' + money(s.min, s.max, key) + '</option>';
+    }
+    if(lastG) html += '</optgroup>';
+    el.svc.innerHTML = html;
+  }
+
+  function current(){
+    var key = el.cur.value;
+    var list = SVC[key];
+    var i = parseInt(el.svc.value, 10);
+    if(isNaN(i) || !list[i]) i = 0;
+    var s = list[i];
+    var q = parseInt(el.qty.value, 10);
+    if(isNaN(q) || q < 1) q = 1;
+    return {key:key, s:s, q:q};
+  }
+
+  var CODE_HASH = '7d59ed25378d4491fc998efa9d3729746d279e26f70de0ae58a53f64b41e7976';
+  function isApproved(){ return document.body.classList.contains('ok'); }
+  function hexOf(buf){
+    var b = new Uint8Array(buf), hex = '';
+    for(var i=0;i<b.length;i++){ hex += (b[i] < 16 ? '0' : '') + b[i].toString(16); }
+    return hex;
+  }
+  function checkCode(){
+    if(isApproved()) return;
+    var v = el.code.value.trim().toUpperCase();
+    if(v.length < 8){ el.codeErr.hidden = true; return; }
+    if(!(window.crypto && crypto.subtle && crypto.subtle.digest)){ el.codeErr.hidden = false; return; }
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function(buf){
+      if(hexOf(buf) === CODE_HASH){
+        document.body.classList.add('ok');
+        el.codeErr.hidden = true;
+      } else {
+        el.codeErr.hidden = false;
+      }
+      render();
+    }).catch(function(){ el.codeErr.hidden = false; });
+  }
+
+  var META = {
+    'التصميم الواحد': {d:'في يوم لاتنين', r:'جولة تعديل واحدة', k:'تصميم واحد'},
+    '12 بوست في الشهر': {d:'دفعات أسبوعية', r:'جولة تعديل واحدة', k:'12 بوست'},
+    '12 تصميم في الشهر': {d:'دفعات أسبوعية', r:'جولة تعديل واحدة', k:'12 تصميم'},
+    'باقة بداية، منصة واحدة': {d:'—', r:'—', k:'من 12 لـ16 بوست وستوري'},
+    'باقة نمو، منصتين + ريلز': {d:'—', r:'—', k:'منصتين + ريلز'},
+    'الصفحة كاملة': {d:'من 3 لـ5 أيام', r:'—', k:'صفحة واحدة'},
+    'كابشن بوست': {d:'—', r:'—', k:'كابشن واحد'},
+    '12 كابشن في الشهر': {d:'—', r:'—', k:'12 كابشن'},
+    'نصوص 5 صفحات': {d:'—', r:'—', k:'5 صفحات'},
+    'مقال SEO': {d:'—', r:'—', k:'من 800 لـ1000 كلمة'}
+  };
+  function render(){
+    var c = current();
+    var name = el.name.value.trim();
+
+    el.invClient.textContent = name || '—';
+
+    var amountNum = Number(String(el.amount.value).replace(/,/g,''));
+    var hasAmount = el.amount.value.trim() !== '' && isFinite(amountNum) && amountNum > 0;
+    var amountTxt = hasAmount ? (fmtAmt(el.amount.value) + ' ' + CUR[c.key].label) : 'اكتب المبلغ';
+
+    el.rows.innerHTML = '<tr>' +
+      '<td><b>' + c.s.n + '</b><small>' + c.s.g + '</small></td>' +
+      '<td class="num">' + c.q + '</td>' +
+      '</tr>';
+
+    el.mlines.innerHTML = '<div class="m-line">' +
+      '<span class="m-name">' + c.s.n + '</span>' +
+      '<span class="m-sub">' + c.s.g + '</span>' +
+      '<div class="m-meta"><span>الكمية <b>' + c.q + '</b></span></div>' +
+      '</div>';
+
+    el.total.textContent = amountTxt;
+
+    var meta = META[c.s.n] || {d:'—', r:'—', k:'—'};
+    el.det.innerHTML =
+      '<div class="d"><span>التسليم</span><b>' + meta.d + '</b></div>' +
+      '<div class="d"><span>التعديلات</span><b>' + meta.r + '</b></div>' +
+      '<div class="d"><span>العدد</span><b>' + meta.k + '</b></div>';
+
+    var pm = el.payway.value;
+    var pmNodes = document.querySelectorAll('[data-pm]');
+    for(var pi = 0; pi < pmNodes.length; pi++){
+      pmNodes[pi].hidden = pmNodes[pi].getAttribute('data-pm') !== pm;
+    }
+
+    var notes = el.notes.value.trim();
+    if(notes){ el.notesWrap.hidden = false; el.notesOut.textContent = notes; }
+    else { el.notesWrap.hidden = true; el.notesOut.textContent = ''; }
+
+    var ready = isApproved() && name.length > 0 && hasAmount;
+    el.printBtn.classList.toggle('locked', !ready);
+    if(ready){
+      el.hint.textContent = 'الفاتورة جاهزة — اطبعها أو نزّلها PDF.';
+      el.hint.className = 'hint on';
+    } else {
+      el.hint.textContent = !name ? 'اكتب اسم العميل الأول.'
+        : (!hasAmount ? 'اكتب المبلغ اللي حوّلته.'
+        : (!isApproved() ? 'الفاتورة لسه غير معتمدة — اكتب كود الموافقة.' : 'الفاتورة جاهزة — اطبعها أو نزّلها PDF.'));
+      el.hint.className = 'hint';
+    }
+
+    var msg = 'فاتورة ' + invNumber + '\n' +
+      'التاريخ: ' + invDate + '\n' +
+      'العميل: ' + (name || '—') + '\n' +
+      'الخدمة: ' + c.s.n + '\n' +
+      'الطريقة: ' + el.payway.value + '\n' +
+      'الكمية: ' + c.q + '\n' +
+      'الإجمالي: ' + amountTxt +
+      (notes ? '\nملاحظات: ' + notes : '');
+    el.wa.href = 'https://wa.me/201055937072?text=' + encodeURIComponent(msg);
+
+    var askMsg = 'السلام عليكم، أنا ' + (name || 'عميل') + '، عايز كود فاتورة رقم ' + invNumber +
+      (hasAmount ? ' بمبلغ ' + fmtAmt(el.amount.value) + ' ' + CUR[c.key].label : '') +
+      '، حوّلت بـ' + el.payway.value + '.';
+    el.askCode.href = 'https://wa.me/201055937072?text=' + encodeURIComponent(askMsg);
+  }
+
+  el.cur.addEventListener('change', function(){ fillServices(); render(); });
+  [el.name, el.qty, el.amount, el.svc, el.notes].forEach(function(x){
+    x.addEventListener('input', render);
+    x.addEventListener('change', render);
+  });
+  el.code.addEventListener('input', checkCode);
+  el.code.addEventListener('blur', function(){
+    if(!isApproved() && el.code.value.trim() !== '') el.codeErr.hidden = false;
+  });
+  el.payway.addEventListener('change', render);
+  function setBad(input, bad){
+    var f = input.closest ? input.closest('.field') : null;
+    if(!f) return;
+    if(bad) f.classList.add('bad'); else f.classList.remove('bad');
+  }
+  function missingFields(){
+    var out = [];
+    if(!el.name.value.trim()) out.push(el.name);
+    var q = parseInt(el.qty.value, 10);
+    if(isNaN(q) || q < 1) out.push(el.qty);
+    var amt = Number(String(el.amount.value).replace(/,/g, '').trim());
+    if(!(isFinite(amt) && amt > 0)) out.push(el.amount);
+    if(el.svc.selectedIndex < 0) out.push(el.svc);
+    if(!el.code.value.trim()) out.push(el.code);
+    return out;
+  }
+  var REQ = [el.name, el.qty, el.amount, el.code];
+  function clearBad(x){ setBad(x, false); }
+  REQ.forEach(function(x){
+    x.addEventListener('input', function(){
+      clearBad(x);
+      if(missingFields().length === 0) el.reqErr.hidden = true;
+    });
+    x.addEventListener('change', function(){ clearBad(x); });
+  });
+
+  el.printBtn.addEventListener('click', function(){
+    var miss = missingFields();
+    REQ.forEach(function(x){ setBad(x, miss.indexOf(x) >= 0); });
+    if(miss.length){
+      el.reqErr.hidden = false;
+      el.codeErr.hidden = true;
+      var first = miss[0];
+      var box = first.closest ? (first.closest('.field') || first) : first;
+      if(box.scrollIntoView) box.scrollIntoView({behavior:'smooth', block:'center'});
+      try{ first.focus({preventScroll:true}); }catch(e){ first.focus(); }
+      return;
+    }
+    if(!isApproved()){
+      el.reqErr.hidden = true;
+      el.codeErr.hidden = false;
+      var cf = el.code.closest('.field');
+      if(cf && cf.scrollIntoView) cf.scrollIntoView({behavior:'smooth', block:'center'});
+      try{ el.code.focus({preventScroll:true}); }catch(e){ el.code.focus(); }
+      return;
+    }
+    el.reqErr.hidden = true;
+    window.print();
+  });
+
+  fillServices();
+  render();
+})();
+</script>
+</body>
+</html>

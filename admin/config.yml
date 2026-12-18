@@ -1,0 +1,147 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# لما يكون عندك حساب GitHub ومتربط بـ Netlify، تقدر تبدّل السطرين اللي فوق بـ:
+# backend:
+#   name: github
+#   repo: <اسم حسابك>/<اسم الريبو>
+#   branch: main
+
+locale: ar
+media_folder: "assets/img/uploads"
+public_folder: "/img/uploads"
+
+collections:
+  - name: pages
+    label: "محتوى الصفحة"
+    files:
+      - name: site
+        label: "النصوص"
+        file: "content/site.json"
+        fields:
+          - { name: brand, label: "الاسم في الهيدر", widget: string }
+          - { name: avail, label: "سطر (متاح للشغل)", widget: string }
+          - { name: eyebrow, label: "السطر الصغير فوق العنوان", widget: string }
+          - { name: heroTitle, label: "العنوان الرئيسي — الجزء الأول", widget: string }
+          - { name: heroEm, label: "العنوان الرئيسي — الجزء الأخضر", widget: string }
+          - { name: heroLead, label: "الوصف تحت العنوان", widget: text }
+          - { name: ctaHero, label: "زرار الواتساب (فوق)", widget: string }
+          - { name: ctaGhost, label: "زرار (شوف الشغل)", widget: string }
+          - { name: bestTitle, label: "عنوان (شغل مختار)", widget: string }
+          - { name: bestLead, label: "وصف (شغل مختار)", widget: string }
+          - { name: clientsTitle, label: "عنوان (شغل العملاء)", widget: string }
+          - { name: contactTitle, label: "عنوان بلوك التواصل", widget: string }
+          - { name: contactText, label: "نص بلوك التواصل", widget: text }
+          - { name: footer, label: "الفوتر", widget: string }
+          - { name: barCta, label: "نص الزرار الثابت تحت", widget: string }
+          - { name: waLink, label: "لينك الواتساب", widget: string, required: false }
+
+      - name: services
+        label: "اللي بعمله (الخدمات)"
+        file: "content/services.json"
+        fields:
+          - { name: title, label: "عنوان القسم", widget: string }
+          - name: items
+            label: "الخدمات"
+            widget: list
+            label_singular: "خدمة"
+            fields:
+              - { name: name, label: "اسم الخدمة", widget: string }
+              - { name: desc, label: "الوصف", widget: text }
+
+      - name: prices
+        label: "الأسعار"
+        file: "content/prices.json"
+        fields:
+          - { name: title, label: "عنوان القسم", widget: string }
+          - { name: lead, label: "الوصف تحت العنوان", widget: string }
+          - { name: egTab, label: "اسم تاب الجنيه المصري", widget: string }
+          - { name: kwTab, label: "اسم تاب الدينار", widget: string }
+          - { name: modTab, label: "اسم تاب (اللي بيغيّر السعر)", widget: string }
+          - name: eg
+            label: "الأسعار بالجنيه"
+            widget: list
+            label_singular: "خدمة"
+            fields: &pricefields
+              - { name: name, label: "اسم الخدمة", widget: string }
+              - { name: inc, label: "اللي داخل فيها", widget: text, required: false }
+              - name: rows
+                label: "البنود والأسعار"
+                widget: list
+                label_singular: "بند"
+                fields:
+                  - { name: label, label: "البند", widget: string }
+                  - { name: value, label: "السعر", widget: string }
+              - { name: when, label: "التسليم / ملاحظة", widget: text, required: false }
+          - name: kw
+            label: "الأسعار بالدينار"
+            widget: list
+            label_singular: "خدمة"
+            fields: *pricefields
+          - name: modItems
+            label: "اللي بيغيّر السعر (سطر لكل بند)"
+            widget: list
+            label_singular: "بند"
+            fields:
+              - { name: text, label: "السطر", widget: string }
+          - { name: deposit, label: "سطر الدفعة المقدمة", widget: string }
+          - { name: note, label: "الملاحظة الصغيرة تحت القسم", widget: string }
+
+      - name: pay
+        label: "الدفع والفاتورة"
+        file: "content/pay.json"
+        fields:
+          - { name: title, label: "عنوان القسم", widget: string }
+          - { name: lead, label: "الوصف تحت العنوان", widget: string }
+          - name: cards
+            label: "وسايل الدفع"
+            widget: list
+            label_singular: "وسيلة"
+            fields:
+              - { name: name, label: "اسم الوسيلة", widget: string }
+              - { name: value, label: "الرقم أو العنوان", widget: string }
+              - { name: note, label: "الملاحظة تحتها", widget: string, required: false }
+              - { name: link, label: "لينك الدفع", widget: string, required: false }
+              - { name: button, label: "نص الزرار", widget: string, required: false }
+          - { name: invoiceTitle, label: "عنوان بلوك الفاتورة", widget: string }
+          - { name: invoiceSub, label: "وصف بلوك الفاتورة", widget: string }
+
+      - name: work
+        label: "الصور والشغل"
+        file: "content/work.json"
+        fields:
+          - name: best
+            label: "شغل مختار"
+            widget: object
+            fields:
+              - name: items
+                label: "الصور"
+                widget: list
+                label_singular: "صورة"
+                fields: &workfields
+                  - { name: thumb, label: "الصورة", widget: image }
+                  - { name: full, label: "الصورة الكبيرة عند الضغط (اختياري)", widget: image, required: false }
+                  - { name: what, label: "الكابشن", widget: string }
+                  - { name: who, label: "اسم العميل", widget: string }
+                  - { name: alt, label: "وصف الصورة (لقارئ الشاشة)", widget: string, required: false }
+                  - { name: link, label: "لينك البوست (اختياري)", widget: string, required: false }
+                  - { name: linkText, label: "نص اللينك", widget: string, required: false }
+          - name: clients
+            label: "شغل العملاء (التابات)"
+            widget: list
+            label_singular: "عميل"
+            fields:
+              - { name: title, label: "اسم التاب", widget: string }
+              - { name: sub, label: "السطر تحت الاسم", widget: text, required: false }
+              - name: blocks
+                label: "المجموعات"
+                widget: list
+                label_singular: "مجموعة"
+                fields:
+                  - { name: heading, label: "عنوان المجموعة (اختياري)", widget: string, required: false }
+                  - name: items
+                    label: "الصور"
+                    widget: list
+                    label_singular: "صورة"
+                    fields: *workfields
