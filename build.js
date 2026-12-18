@@ -67,6 +67,15 @@ const textMap = {
   contact_text: site.contactText,
   footer: site.footer,
   cta_bottom: site.barCta,
+  cta_prices: site.ctaPrices,
+  cta_prices_note: site.ctaPricesNote,
+  cta_contact: site.ctaContact,
+  about_title: site.aboutTitle,
+  about_p1: site.aboutP1,
+  about_p2: site.aboutP2,
+  about_p3: site.aboutP3,
+  quote_text: site.quoteText,
+  quote_who: site.quoteWho,
 };
 for (const [key, val] of Object.entries(textMap)) {
   if (val === undefined || val === null || String(val).trim() === '') continue;
@@ -77,7 +86,7 @@ for (const [key, val] of Object.entries(textMap)) {
 /* ---------- لينك الواتساب ---------- */
 if (site.waLink && String(site.waLink).trim()) {
   const wa = String(site.waLink).trim();
-  html = html.replace(/(<a class="cta" href=")[^"]*(")/, (m, a, b) => a + esc(wa) + b);
+  html = html.replace(/(<a class="cta" href=")[^"]*(")/g, (m, a, b) => a + esc(wa) + b);
   html = html.replace(/(<div class="bar">\s*<a href=")[^"]*(")/, (m, a, b) => a + esc(wa) + b);
 }
 
@@ -134,10 +143,18 @@ html = html.replace(/(<ul class="fac-list" data-modifiers="1">)[\s\S]*?(<\/ul>)/
 })();
 
 /* ---------- معرض الشغل ---------- */
+let figCount = 0;
 function figure(it) {
   const thumb = pub(it.thumb || it.full || '');
   const full = pub(it.full || it.thumb || '');
-  let out = '<figure>\n        <button class="shot" type="button" data-full="' + esc(full) + '" aria-label="' + esc(it.alt || '') + '" style="background-image:url(' + esc(thumb) + ')"></button>\n        <figcaption><span class="what">' + esc(it.what) + '</span><span class="who">' + esc(it.who) + '</span></figcaption>';
+  const webp = thumb.replace(/\.jpe?g$/i, '.webp');
+  const eager = figCount < 2;
+  figCount++;
+  const loading = eager ? 'eager' : 'lazy';
+  const prio = eager ? 'high' : 'auto';
+  let out = '<figure>\n        <button class="shot" type="button" data-full="' + esc(full) + '" aria-label="' + esc(it.alt || '') + '">'
+    + '<picture><source type="image/webp" srcset="' + esc(webp) + '"><img src="' + esc(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
+    + '</button>\n        <figcaption><span class="what">' + esc(it.what) + '</span><span class="who">' + esc(it.who) + '</span></figcaption>';
   if (it.link) {
     out += '\n        <a class="sitelink" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkText || 'شوف البوست ↗') + '</a>';
   }
@@ -175,7 +192,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(OUT, 'img'));
 copyDir(path.join(ROOT, 'assets', 'fonts'), path.join(OUT, 'fonts'));
-for (const f of ['favicon.svg', 'og.png', 'invoice.html', 'qr-instapay.png']) {
+for (const f of ['favicon.svg', 'og.png', 'invoice.html', 'qr-instapay.png', 'sitemap.xml', 'robots.txt']) {
   fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, f));
 }
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });

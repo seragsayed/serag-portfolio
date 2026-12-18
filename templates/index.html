@@ -64,7 +64,7 @@ h1 em{font-style:normal;color:var(--accent)}
 
 /* sections */
 section{padding:40px 0 0}
-h2{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.6px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+h2{font-size:15px;font-weight:800;color:var(--muted);letter-spacing:.5px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .lead{font-size:clamp(16px,4.4vw,19px);font-weight:600;line-height:1.6;margin-bottom:20px;text-wrap:balance}
 
@@ -72,25 +72,34 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .svc{display:grid;gap:12px}
 .svc li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .svc h3{font-size:17px;font-weight:800;letter-spacing:-.2px}
-.svc p{font-size:14.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.svc p{font-size:15px;color:var(--muted);margin-top:5px;line-height:1.65}
 
 /* work */
 .work{display:grid;gap:16px}
 figure{margin:0}
-.shot{display:block;width:100%;padding:0;margin:0;font:inherit;appearance:none;border:1px solid var(--line);
+.shot{display:block;width:100%;padding:0;margin:0;font:inherit;appearance:none;border:1px solid var(--line);overflow:hidden;
   border-radius:16px;background-color:#fff;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;
   aspect-ratio:4/5;cursor:pointer;-webkit-tap-highlight-color:transparent;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .work-sub{font-size:16px;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+.shot picture{display:block;width:100%;height:100%}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+background:#fff;-webkit-user-drag:none;user-select:none}
 
 /* image viewer */
 #lb{position:fixed;inset:0;z-index:1000;background:#0b0d0f;overscroll-behavior:contain;
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #lb[hidden]{display:none}
+#lb-stage{position:absolute;inset:0;overflow:hidden;touch-action:none}
 #lb-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:min(100vw,calc(100vh * 4 / 5));aspect-ratio:4/5;
-  background-size:contain;background-position:50% 50%;background-repeat:no-repeat;
-  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;will-change:transform}
+#lb-img img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}
+#lb-prev,#lb-next{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;display:none;
+  align-items:center;justify-content:center;cursor:pointer;z-index:2}
+#lb-prev{inset-inline-start:10px}#lb-next{inset-inline-end:10px}
+@media(hover:hover){#lb-prev,#lb-next{display:flex}}
 #lb-close{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;width:46px;height:46px;
   border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;
   display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -98,19 +107,19 @@ figure{margin:0}
   color:rgba(255,255,255,.72);font-size:12.5px;pointer-events:none}
 figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px}
 figcaption .what{font-size:15px;font-weight:800}
-figcaption .who{font-size:13.5px;color:var(--muted);font-weight:600}
+figcaption .who{font-size:14px;color:var(--muted);font-weight:600}
 .sitelink{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--accent);
   text-decoration:none;margin-top:2px;border-bottom:1px solid var(--accent-soft)}
-.note{font-size:13px;color:var(--muted);margin-top:14px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
 
 /* contact */
 .contact{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 20px 22px}
 .contact h3{font-size:clamp(20px,5.6vw,25px);font-weight:800;line-height:1.35;letter-spacing:-.4px}
-.contact p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.contact p{font-size:15px;color:var(--muted);margin-top:8px}
 .contact .cta{margin-top:18px;width:100%;justify-content:center}
 .num{display:block;text-align:center;font-size:15px;font-weight:600;color:var(--muted);margin-top:12px;direction:ltr}
 
-footer{padding:34px 0 26px;font-size:12.5px;color:var(--muted);text-align:center}
+footer{padding:34px 0 26px;font-size:13.5px;color:var(--muted);text-align:center}
 
 /* fixed mobile bar */
 .bar{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:10px 16px 14px;
@@ -121,13 +130,13 @@ footer{padding:34px 0 26px;font-size:12.5px;color:var(--muted);text-align:center
 .bar svg{width:19px;height:19px}
 
 /* prices */
-.inc{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.6}
+.inc{font-size:15px;color:var(--muted);margin-top:5px;line-height:1.65}
 .pr{margin-top:10px}
 .pr .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
 .pr .row:first-child{border-top:0;padding-top:2px}
-.pr .k{font-size:14px;color:var(--muted)}
-.pr .v{font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:-.2px}
-.when{font-size:13px;color:var(--muted);margin-top:8px}
+.pr .k{font-size:15px;color:var(--muted)}
+.pr .v{font-weight:800;font-size:15.5px;white-space:nowrap;letter-spacing:-.2px}
+.when{font-size:14px;color:var(--muted);margin-top:8px}
 /* accordion */
 .acc{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
 .acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
@@ -146,7 +155,7 @@ details[open] summary{border-bottom:1px solid var(--line)}
 .fac-list li{font-size:14px;color:var(--muted);margin-right:16px;margin-bottom:5px;list-style:disc;line-height:1.6}
 .dep{font-size:14px;font-weight:600;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 
-.csub{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.csub{font-size:15px;color:var(--muted);margin-bottom:12px}
 .acc-body .work{gap:14px}
 #best .work{margin-top:4px}
 
@@ -184,6 +193,31 @@ details[open] summary{border-bottom:1px solid var(--line)}
   border-radius:16px;padding:14px 16px;text-decoration:none}
 .invt-t{font-size:15.5px;font-weight:800;color:var(--accent)}
 .invt-s{font-size:13px;color:var(--muted)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);
+border-bottom:1px solid var(--line);margin:14px calc(-1 * var(--pad)) 0;padding:0 var(--pad)}
+.nav ul{display:flex;gap:2px;list-style:none;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.nav a{display:block;padding:9px 15px;font-size:14.5px;font-weight:700;text-decoration:none;color:var(--ink);border-radius:10px}
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--accent)}
+section[id],.contact{scroll-margin-top:74px}
+html{scroll-behavior:smooth}
+/* need / did */
+.need,.did{font-size:15px;line-height:1.8;color:var(--muted);margin-top:8px}
+.need b,.did b{color:var(--ink);font-weight:800}
+.did{margin-bottom:4px}
+/* cta after prices */
+.cta-wrap{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);text-align:center}
+.cta-wrap .cta{margin-top:0}
+.cta-wrap .note{margin-top:10px}
+/* about + quote */
+.about{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+.about h3{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.about p{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.85}
+.about p:first-of-type{color:var(--ink)}
+.quote{margin-top:16px;background:var(--accent-soft);border-radius:22px;padding:22px 20px}
+.quote p{font-size:15.5px;font-weight:600;line-height:1.8;color:var(--ink);white-space:pre-line}
+.quote .who{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:12px}
 </style>
 </head>
 <body>
@@ -193,6 +227,14 @@ details[open] summary{border-bottom:1px solid var(--line)}
     <div class="brand"><span class="dot"></span> <span data-c="brand">سراج سيد</span></div>
     <div class="avail" data-c="avail">متاح للشغل</div>
   </header>
+
+  <nav class="nav" aria-label="روابط الصفحة">
+    <ul>
+      <li><a href="#clients">الشغل</a></li>
+      <li><a href="#prices">الأسعار</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
 
   <div class="hero">
     <div class="eyebrow" data-c="hero_eyebrow">تصميم سوشيال ميديا · إدارة صفحات · لاندنج بيدج</div>
@@ -244,6 +286,8 @@ details[open] summary{border-bottom:1px solid var(--line)}
       <summary><span class="acc-t" data-client-title="1">شغل الجيم</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="1">كوين جيم — اهناسيا. جيم للسيدات ورياضة أطفال.</p>
+        <p class="need"><b>اللي كان محتاجه: باقات ومواعيد ورياضة أطفال في كروت واضحة، وصفحة واحدة تتبعت للعميل الجديد.</b></p>
+        <p class="did">اللي عملته: كروت الباقات (من <span dir="ltr">250</span> لـ<span dir="ltr">420</span> جنيه والحصة <span dir="ltr">50</span>)، وكارت مواعيد حصص السيدات بثمان مواعيد، وكارت رياضة الأطفال، ولاندنج بيدج فيها الأسعار والمواعيد وزر واتساب للحجز — الصفحة شغالة على <span dir="ltr" style="white-space:nowrap">queen-gym-ehnasia.surge.sh</span>.</p>
         <div class="work" data-block="1-1">
       <figure>
         <button class="shot" type="button" data-full="/img/full/prices.jpg" aria-label="كارت باقات كوين جيم: الباقات الشهرية من 250 لـ420 جنيه والحصة الواحدة 50 جنيه" style="background-image:url(/img/prices.jpg)"></button>
@@ -270,6 +314,8 @@ details[open] summary{border-bottom:1px solid var(--line)}
       <summary><span class="acc-t" data-client-title="2">شغل أكاديمية تايتنز</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="2">تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.</p>
+        <p class="need"><b>اللي كان محتاجه: أسعار الدورات والباقات في مكان واحد، وإعلان واضح لعرض السيدات.</b></p>
+        <p class="did">اللي عملته: خمس تصاميم مقترحة (باقات في جدول واحد، بوستر، إعلان بأرقام كبيرة، إعلان بثلاث مميزات، وشبكة أنشطة)، وخمس كروت للصفحة: دورة السباحة، باقات التدريب، عرض الجمعة والسبت، خطوات الحجز، وليه السباحة مفيدة للأطفال.</p>
         <h3 class="work-sub" data-block-head="2-1">تصاميم مقترحة</h3>
         <div class="work" data-block="2-1">
       <figure>
@@ -323,6 +369,8 @@ details[open] summary{border-bottom:1px solid var(--line)}
       <summary><span class="acc-t" data-client-title="3">شغل أكاديمية مانشستر</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="3">مانشستر — أكاديمية سباحة في الكويت.</p>
+        <p class="need"><b>اللي كان محتاجه: عروض وباقات وإعلانات تشغيل (إغلاق مسبح، افتتاح فرع) بشكل ثابت على الصفحة.</b></p>
+        <p class="did">اللي عملته: ستة إعلانات نزلت على صفحة الأكاديمية: عرض <span dir="ltr">45/40</span>، عرض الصيف، غلاف عروض الشهر، بطاقة حجز وتواصل، إعلان إغلاق المسبح، وافتتاح فرع المهبولة.</p>
         <div class="work" data-block="3-1">
       <figure>
         <button class="shot" type="button" data-full="/img/full/mh-1.jpg" aria-label="إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة" style="background-image:url(/img/mh-1.jpg)"></button>
@@ -482,6 +530,25 @@ details[open] summary{border-bottom:1px solid var(--line)}
         <p class="dep" data-c="prices_dep">دفعة مقدمة 50 بالمئة قبل البدء، والباقي عند التسليم.</p>
       </div>
     </details>
+    <div class="cta-wrap">
+      <a class="cta" href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.11.07-1.79-.11a13.9 13.9 0 0 1-3.98-2.36 11.3 11.3 0 0 1-2.36-3.11c-.25-.43-.53-1.24-.53-2.06 0-.82.43-1.22.58-1.39.15-.17.33-.21.44-.21.11 0 .22 0 .32.01.1 0 .24-.04.38.29.14.33.48 1.15.52 1.23.04.08.07.18.01.29-.06.11-.09.18-.18.28-.09.1-.19.22-.27.3-.09.08-.18.17-.08.34.1.17.45.74.97 1.2.66.59 1.22.77 1.39.86.17.09.27.07.37-.04.1-.11.43-.5.55-.67.12-.17.24-.14.4-.08.16.06 1.03.49 1.21.58.18.09.3.13.34.2.04.08.04.46-.2 1.14Z"/></svg>
+        <span data-c="cta_prices">عايز عرض سعر؟ كلّمني على واتساب</span>
+      </a>
+      <p class="note" data-c="cta_prices_note">قوللي نوع البيزنس والخدمة اللي محتاجها، وأرد عليك بالتفاصيل.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h3 data-c="about_title">نبذة عني</h3>
+    <p data-c="about_p1">أنا سراج سيد، مصمم سوشيال ميديا ومحتوى، بشتغل مع جيمات وأكاديميات رياضية في مصر والكويت: كروت وبوستات، إدارة صفحات، ولاندنج بيدج كاملة.</p>
+    <p data-c="about_p2">ببدأ من إن الصفحة تبان محترمة من أول نظرة، والكلام اللي فيها يخلي العميل يثق ويكلّمك، مش تصميم وبس.</p>
+    <p data-c="about_p3">لو صفحتك مش بتجيب عملاء، ابعتلي وأنا أقولك أول حاجة تتغير.</p>
+  </section>
+
+  <section class="quote" id="quotes" aria-label="رأي عميل">
+    <p data-c="quote_text">صفحة كوين جيم كانت ناقصة حاجات بسيطة بس مؤثرة: التصنيف، والنبذة، ولينك الواتساب، والعنوان مش واضح.<br>كابتن سراج ظبطهم كلهم، والصفحة دلوقتي مكتوب فيها إنها جيم للسيدات، والمواعيد ولينك التواصل واضحين، وده اللي كنا محتاجينه.</p>
+    <span class="who" data-c="quote_who">دكتورة إسراء</span>
   </section>
 
   <section id="pay">
@@ -517,9 +584,13 @@ details[open] summary{border-bottom:1px solid var(--line)}
     <p class="note" data-c="prices_note">الأسعار بالجنيه المصري.</p>
     </section>
 
-  <div class="contact">
+  <div class="contact" id="contact">
     <h3 data-c="contact_title">تحب نظبّط صفحتك؟</h3>
     <p data-c="contact_text">ابعتلي على واتساب وقوللي نوع البيزنس وإيه اللي محتاجه. بشتغل أونلاين مع عملاء في مصر والخليج.</p>
+      <a class="cta" href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.11.07-1.79-.11a13.9 13.9 0 0 1-3.98-2.36 11.3 11.3 0 0 1-2.36-3.11c-.25-.43-.53-1.24-.53-2.06 0-.82.43-1.22.58-1.39.15-.17.33-.21.44-.21.11 0 .22 0 .32.01.1 0 .24-.04.38.29.14.33.48 1.15.52 1.23.04.08.07.18.01.29-.06.11-.09.18-.18.28-.09.1-.19.22-.27.3-.09.08-.18.17-.08.34.1.17.45.74.97 1.2.66.59 1.22.77 1.39.86.17.09.27.07.37-.04.1-.11.43-.5.55-.67.12-.17.24-.14.4-.08.16.06 1.03.49 1.21.58.18.09.3.13.34.2.04.08.04.46-.2 1.14Z"/></svg>
+        <span data-c="cta_contact">كلّمني على واتساب</span>
+      </a>
   </div>
 
   <footer data-c="footer">سراج سيد · تصميم سوشيال ميديا ومحتوى</footer>
@@ -534,32 +605,141 @@ details[open] summary{border-bottom:1px solid var(--line)}
 
 
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
-  <div id="lb-img"></div>
+  <div id="lb-stage"><div id="lb-img"><img alt=""></div></div>
+  <button id="lb-prev" type="button" aria-label="الصورة السابقة">‹</button>
+  <button id="lb-next" type="button" aria-label="الصورة اللي بعدها">›</button>
   <button id="lb-close" type="button" aria-label="إغلاق">&times;</button>
-  <div id="lb-hint">دوس برة الصورة للإغلاق</div>
+  <div id="lb-hint">اسحب للتالي · دوس مرتين للتكبير</div>
 </div>
 <script>
 (function(){
-  var lb=document.getElementById('lb'), box=document.getElementById('lb-img'), closeBtn=document.getElementById('lb-close');
+  var lb=document.getElementById('lb'), stage=document.getElementById('lb-stage'),
+      box=document.getElementById('lb-img'), img=box.querySelector('img'),
+      closeBtn=document.getElementById('lb-close'),
+      prevBtn=document.getElementById('lb-prev'), nextBtn=document.getElementById('lb-next');
+  var shots=[], idx=0, scale=1, tx=0, ty=0;
+  var pinch=null, moved=false, startX=0, startY=0, dx=0, dy=0, lastTap=0, lastX=0, lastY=0;
+
+  function collect(){ shots=[].slice.call(document.querySelectorAll('button.shot')); }
   function lock(on){
     document.documentElement.style.overflow = on ? 'hidden' : '';
     document.body.style.overflow = on ? 'hidden' : '';
   }
+  function apply(){
+    box.style.transform = 'translate(-50%,-50%) translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+  }
+  function clampPan(){
+    var maxX = (scale - 1) * box.offsetWidth / 2, maxY = (scale - 1) * box.offsetHeight / 2;
+    tx = Math.max(-maxX, Math.min(maxX, tx));
+    ty = Math.max(-maxY, Math.min(maxY, ty));
+  }
+  function reset(){ scale=1; tx=0; ty=0; apply(); }
+  function preload(i){
+    var b = shots[(i + shots.length) % shots.length];
+    if(!b) return;
+    var u = b.getAttribute('data-full'), im = new Image(); im.src = u;
+  }
+  function show(i){
+    idx = (i + shots.length) % shots.length;
+    var b = shots[idx];
+    img.src = b.getAttribute('data-full');
+    img.alt = b.getAttribute('aria-label') || '';
+    reset();
+    preload(idx + 1); preload(idx - 1);
+  }
   function open(b){
-    box.style.backgroundImage = 'url("' + b.getAttribute('data-full') + '")';
+    collect();
+    var i = shots.indexOf(b);
     lb.hidden = false; lock(true);
+    show(i < 0 ? 0 : i);
     closeBtn.focus({preventScroll:true});
   }
-  function close(){ lb.hidden = true; box.style.backgroundImage = ''; lock(false); }
+  function close(){ lb.hidden = true; img.removeAttribute('src'); reset(); lock(false); }
+  function zoomAt(x, y, s){
+    var r = box.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    scale = s;
+    tx = (x - cx) * (1 - s);
+    ty = (y - cy) * (1 - s);
+    clampPan(); apply();
+  }
+  function dist(t){
+    var a = t[0], b = t[1];
+    return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  }
+
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button.shot') : null;
     if(b){ e.preventDefault(); open(b); }
   });
+
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length === 2){
+      pinch = { d: dist(e.touches), s: scale };
+      moved = true;
+    } else if(e.touches.length === 1){
+      startX = lastX = e.touches[0].clientX; startY = lastY = e.touches[0].clientY;
+      dx = dy = 0; moved = false;
+    }
+  }, {passive:true});
+
+  stage.addEventListener('touchmove', function(e){
+    if(e.touches.length === 2 && pinch){
+      e.preventDefault();
+      var s = Math.max(1, Math.min(4, pinch.s * dist(e.touches) / pinch.d));
+      scale = s; clampPan(); apply();
+      return;
+    }
+    if(e.touches.length === 1){
+      var x = e.touches[0].clientX, y = e.touches[0].clientY;
+      dx = x - startX; dy = y - startY;
+      if(Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+      if(scale > 1){
+        e.preventDefault();
+        tx += x - lastX; ty += y - lastY;
+        clampPan(); apply();
+      } else if(Math.abs(dx) > Math.abs(dy)){
+        e.preventDefault();
+        box.style.transform = 'translate(-50%,-50%) translateX(' + dx + 'px)';
+      }
+      lastX = x; lastY = y;
+    }
+  }, {passive:false});
+
+  stage.addEventListener('touchend', function(e){
+    if(pinch && e.touches.length < 2){
+      pinch = null;
+      if(scale <= 1.02){ reset(); }
+      return;
+    }
+    if(e.touches.length === 0){
+      var now = Date.now();
+      if(scale <= 1.02 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)){
+        show(idx + (dx < 0 ? 1 : -1));
+      } else if(scale <= 1.02){
+        reset();
+      }
+      if(!moved && now - lastTap < 300){
+        if(scale > 1.05){ reset(); }
+        else { zoomAt(lastX, lastY, 2.5); }
+        lastTap = 0;
+      } else if(!moved){
+        lastTap = now;
+      }
+    }
+  }, {passive:true});
+
+  stage.addEventListener('gesturestart', function(e){ e.preventDefault(); });
+  prevBtn.addEventListener('click', function(){ show(idx - 1); });
+  nextBtn.addEventListener('click', function(){ show(idx + 1); });
   lb.addEventListener('click', function(e){
-    if(e.target === lb || e.target === closeBtn){ close(); }
+    if(e.target === lb || e.target === stage || e.target === closeBtn){ close(); }
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && !lb.hidden){ close(); }
+    if(lb.hidden) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft') show(idx + 1);
+    if(e.key === 'ArrowRight') show(idx - 1);
   });
   document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
 })();

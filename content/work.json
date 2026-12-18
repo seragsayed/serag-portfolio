@@ -57,6 +57,15 @@
           "heading": "",
           "items": [
             {
+              "thumb": "/img/landing.jpg",
+              "full": "/img/full/landing.jpg",
+              "alt": "لاندنج بيدج كوين جيم على الموبايل: أول شاشة وشاشة الباقات",
+              "what": "لاندنج بيدج",
+              "who": "كوين جيم",
+              "link": "https://queen-gym-ehnasia.surge.sh",
+              "linkText": "شوف الصفحة شغالة ↗"
+            },
+            {
               "thumb": "/img/prices.jpg",
               "full": "/img/full/prices.jpg",
               "alt": "كارت باقات كوين جيم: الباقات الشهرية من 250 لـ420 جنيه والحصة الواحدة 50 جنيه",
@@ -82,15 +91,6 @@
               "who": "كوين جيم",
               "link": "",
               "linkText": ""
-            },
-            {
-              "thumb": "/img/landing.jpg",
-              "full": "/img/full/landing.jpg",
-              "alt": "لاندنج بيدج كوين جيم على الموبايل: أول شاشة وشاشة الباقات",
-              "what": "لاندنج بيدج",
-              "who": "كوين جيم",
-              "link": "https://queen-gym-ehnasia.surge.sh",
-              "linkText": "شوف الصفحة شغالة ↗"
             }
           ]
         }
@@ -101,7 +101,7 @@
       "sub": "تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.",
       "blocks": [
         {
-          "heading": "تصاميم مقترحة",
+          "heading": "تصاميم مقترحة — مش منشورة",
           "items": [
             {
               "thumb": "/img/prop-1.jpg",
@@ -151,7 +151,7 @@
           ]
         },
         {
-          "heading": "شغل نزل فعلاً على صفحات العملاء",
+          "heading": "تصاميم للصفحة",
           "items": [
             {
               "thumb": "/img/titans-1.jpg",
@@ -207,7 +207,7 @@
       "sub": "مانشستر — أكاديمية سباحة في الكويت.",
       "blocks": [
         {
-          "heading": "",
+          "heading": "نزل على صفحة العميل",
           "items": [
             {
               "thumb": "/img/mh-1.jpg",
