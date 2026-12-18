@@ -35,6 +35,17 @@ function pub(v) {
   if (v.startsWith('assets/img/')) return '/img/' + v.slice('assets/img/'.length);
   return v;
 }
+function localImg(p) {
+  if (!p) return '';
+  p = String(p);
+  if (p.startsWith('/img/')) return path.join(ROOT, 'assets', 'img', p.slice('/img/'.length));
+  return '';
+}
+/* نص عادي من اللوحة → HTML آمن، والأرقام والمدىات بتتحط في span dir=ltr
+   عشان العربي ما يقلبش الأرقام (زي 45/40 أو 250 لـ420) */
+function ltrDigits(s) {
+  return esc(s).replace(/([0-9]+(?:[\/.,:][0-9]+)*)/g, '<span dir="ltr">$1</span>');
+}
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
@@ -160,15 +171,24 @@ html = html.replace(/(<ul class="fac-list" data-modifiers="1">)[\s\S]*?(<\/ul>)/
 /* ---------- معرض الشغل ---------- */
 let figCount = 0;
 function figure(it) {
-  const thumb = pub(it.thumb || it.full || '');
-  const full = pub(it.full || it.thumb || '');
-  const webp = thumb.replace(/\.jpe?g$/i, '.webp');
+  const thumbSrc = it.thumb || it.full || '';
+  if (!thumbSrc) return '';
+  const thumbFile = localImg(thumbSrc);
+  /* لو الصورة اتشالت من اللوحة، الكارت بيتشال بدل ما تبقى صورة مكسورة */
+  if (thumbFile && !fs.existsSync(thumbFile)) return '';
+  const fullSrc = (it.full && fs.existsSync(localImg(it.full))) ? it.full : thumbSrc;
+  const webpFile = thumbFile ? thumbFile.replace(/\.jpe?g$/i, '.webp') : '';
+  const hasWebp = webpFile && fs.existsSync(webpFile);
+  const thumb = pub(thumbSrc);
+  const full = pub(fullSrc);
+  const webp = hasWebp ? pub(thumbSrc).replace(/\.jpe?g$/i, '.webp') : '';
   const eager = figCount < 2;
   figCount++;
   const loading = eager ? 'eager' : 'lazy';
   const prio = eager ? 'high' : 'auto';
+  const source = hasWebp ? '<source type="image/webp" srcset="' + esc(webp) + '">' : '';
   let out = '<figure>\n        <button class="shot" type="button" data-full="' + esc(full) + '" aria-label="' + esc(it.alt || '') + '">'
-    + '<picture><source type="image/webp" srcset="' + esc(webp) + '"><img src="' + esc(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
+    + '<picture>' + source + '<img src="' + esc(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
     + '</button>\n        <figcaption><span class="what">' + esc(it.what) + '</span><span class="who">' + esc(it.who) + '</span></figcaption>';
   if (it.link) {
     out += '\n        <a class="sitelink" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkText || 'شوف البوست ↗') + '</a>';
@@ -188,6 +208,14 @@ html = html.replace(/(<div class="work" data-work="best">)[\s\S]*?(<\/div>)/,
   if (c.sub) {
     html = html.replace(new RegExp('(<p class="csub" data-csub="' + n + '">)[\\s\\S]*?(</p>)'),
       (m, a, b) => a + esc(c.sub) + b);
+  }
+  if (c.need) {
+    html = html.replace(new RegExp('(<span data-need="' + n + '">)[\\s\\S]*?(</span>)'),
+      (m, a, b) => a + ltrDigits(c.need) + b);
+  }
+  if (c.did) {
+    html = html.replace(new RegExp('(<span data-did="' + n + '">)[\\s\\S]*?(</span>)'),
+      (m, a, b) => a + ltrDigits(c.did) + b);
   }
   (c.blocks || []).forEach((blk, bi) => {
     const k = bi + 1;

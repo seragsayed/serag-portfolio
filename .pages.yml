@@ -24,6 +24,15 @@ content:
       - { name: footer, label: "الفوتر", type: string }
       - { name: barCta, label: "نص الزرار الثابت تحت", type: string }
       - { name: waLink, label: "لينك الواتساب", type: string }
+      - { name: ctaPrices, label: "زرار الواتساب تحت الأسعار", type: string }
+      - { name: ctaPricesNote, label: "السطر تحت زرار الأسعار", type: text }
+      - { name: ctaContact, label: "زرار الواتساب في بلوك التواصل", type: string }
+      - { name: aboutTitle, label: "عنوان (نبذة عني)", type: string }
+      - { name: aboutP1, label: "نبذة — الفقرة الأولى", type: text }
+      - { name: aboutP2, label: "نبذة — الفقرة التانية", type: text }
+      - { name: aboutP3, label: "نبذة — الفقرة التالتة", type: text }
+      - { name: quoteText, label: "رأي العميل (زي ما هو بالحرف)", type: text }
+      - { name: quoteWho, label: "اسم صاحب الرأي", type: string }
 
   - name: services
     label: الخدمات
@@ -124,6 +133,8 @@ content:
         fields:
           - { name: title, label: "اسم التاب", type: string, required: true }
           - { name: sub, label: "السطر تحت الاسم", type: text }
+          - { name: need, label: "اللي كان محتاجه", type: text }
+          - { name: did, label: "اللي عملته", type: text }
           - name: blocks
             label: "المجموعات"
             type: object
