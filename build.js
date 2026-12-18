@@ -2,6 +2,7 @@
 /* يبني الصفحة من ملفات المحتوى (content/*.json) — من غير أي مكتبات */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
@@ -71,6 +72,21 @@ function copyDir(src, dest) {
     if (e.isDirectory()) copyDir(s, d);
     else fs.copyFileSync(s, d);
   }
+}
+
+/* صور الهيرو بتتسمى ببصمة محتواها: لو الصورة اتغيرت اللينك بيتغير،
+   فالنسخة القديمة ما ينفعش تتخدم من كاش قديم، واللينك القديم مش موجود أصلاً */
+function hashHeroImages(html) {
+  const files = {};
+  const out = html.replace(/\/img\/(wide-[a-z0-9-]+)\.(jpe?g|webp)/g, function (m, name, ext) {
+    const src = path.join(ROOT, 'assets', 'img', name + '.' + ext);
+    if (!fs.existsSync(src)) return m;
+    const h = crypto.createHash('md5').update(fs.readFileSync(src)).digest('hex').slice(0, 8);
+    const hashed = name + '-' + h + '.' + ext;
+    files[hashed] = src;
+    return '/img/' + hashed;
+  });
+  return { html: out, files: files };
 }
 
 const site = readJSON('site.json');
@@ -250,11 +266,19 @@ html = html.replace(/(<div class="work" data-work="best">)[\s\S]*?(<\/div>)/,
 
 /* ---------- الإخراج ---------- */
 const invoiceHtml = rebase(fs.readFileSync(path.join(ROOT, 'assets', 'invoice.html'), 'utf8'));
-html = rebase(html);
+const hero = hashHeroImages(html);
+html = rebase(hero.html);
 
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(OUT, 'img'));
+/* الصور الخام بتاعت الهيرو ما تتنشرش، بس النسخ المسمّاة بالبصمة */
+for (const f of fs.readdirSync(path.join(OUT, 'img'))) {
+  if (f.indexOf('wide-') === 0) fs.unlinkSync(path.join(OUT, 'img', f));
+}
+for (const name of Object.keys(hero.files)) {
+  fs.copyFileSync(hero.files[name], path.join(OUT, 'img', name));
+}
 copyDir(path.join(ROOT, 'assets', 'fonts'), path.join(OUT, 'fonts'));
 for (const f of ['favicon.svg', 'og.png', 'qr-instapay.png']) {
   fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, f));
