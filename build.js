@@ -43,6 +43,10 @@ function localImg(p) {
 }
 /* نص عادي من اللوحة → HTML آمن، والأرقام والمدىات بتتحط في span dir=ltr
    عشان العربي ما يقلبش الأرقام (زي 45/40 أو 250 لـ420) */
+/* مسافة في اسم الصورة تتكود عشان اللينك ما يتكسرش */
+function u(p) {
+  return esc(p).replace(/ /g, '%20');
+}
 function ltrDigits(s) {
   return esc(s).replace(/([0-9]+(?:[\/.,:][0-9]+)*)/g, '<span dir="ltr">$1</span>');
 }
@@ -186,9 +190,9 @@ function figure(it) {
   figCount++;
   const loading = eager ? 'eager' : 'lazy';
   const prio = eager ? 'high' : 'auto';
-  const source = hasWebp ? '<source type="image/webp" srcset="' + esc(webp) + '">' : '';
-  let out = '<figure>\n        <button class="shot" type="button" data-full="' + esc(full) + '" aria-label="' + esc(it.alt || '') + '">'
-    + '<picture>' + source + '<img src="' + esc(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
+  const source = hasWebp ? '<source type="image/webp" srcset="' + u(webp) + '">' : '';
+  let out = '<figure>\n        <button class="shot" type="button" data-full="' + u(full) + '" aria-label="' + esc(it.alt || '') + '">'
+    + '<picture>' + source + '<img src="' + u(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
     + '</button>\n        <figcaption><span class="what">' + esc(it.what) + '</span><span class="who">' + esc(it.who) + '</span></figcaption>';
   if (it.link) {
     out += '\n        <a class="sitelink" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkText || 'شوف البوست ↗') + '</a>';
