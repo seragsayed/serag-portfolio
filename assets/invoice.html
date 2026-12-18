@@ -224,6 +224,7 @@ body.ok .wm{display:none}
           <select id="payway">
             <option value="إنستا باي">إنستا باي</option>
             <option value="فودافون كاش">فودافون كاش</option>
+            <option value="تحويل بنكي">تحويل بنكي</option>
           </select>
         </label>
 
@@ -303,12 +304,11 @@ body.ok .wm{display:none}
         <div class="sh-pay">
           <div class="pay-h">بيانات التحويل</div>
           <div class="pay-grid">
-            <div><span class="lbl">إنستا باي</span><b>seragsayed1997@instapay</b></div>
-            <div><span class="lbl">فودافون كاش</span><b>01055937072</b></div>
-            <div class="wide"><span class="lbl">بنك مصر — اسم صاحب الحساب</span><b>سراج سيد على جوده</b></div>
-            <div class="wide"><span class="lbl">IBAN</span><b>EG540002057605760333000068810</b></div>
-            <div><span class="lbl">رقم الحساب</span><b>5760333000068810</b></div>
-            <div><span class="lbl">SWIFT</span><b>BMISEGCXXXX</b></div>
+            <div data-pm="إنستا باي"><span class="lbl">إنستا باي</span><b>seragsayed1997@instapay</b></div>
+            <div data-pm="فودافون كاش"><span class="lbl">فودافون كاش</span><b>01055937072</b></div>
+            <div data-pm="تحويل بنكي" class="wide"><span class="lbl">بنك مصر — اسم صاحب الحساب</span><b>سراج سيد على جوده</b></div>
+            <div data-pm="تحويل بنكي" class="wide"><span class="lbl">IBAN</span><b>EG540002057605760333000068810</b></div>
+            <div data-pm="تحويل بنكي"><span class="lbl">رقم الحساب</span><b>5760333000068810</b></div>
           </div>
         </div>
 
@@ -476,6 +476,12 @@ body.ok .wm{display:none}
       '</div>';
 
     el.total.textContent = amountTxt;
+
+    var pm = el.payway.value;
+    var pmNodes = document.querySelectorAll('[data-pm]');
+    for(var pi = 0; pi < pmNodes.length; pi++){
+      pmNodes[pi].hidden = pmNodes[pi].getAttribute('data-pm') !== pm;
+    }
 
     var notes = el.notes.value.trim();
     if(notes){ el.notesWrap.hidden = false; el.notesOut.textContent = notes; }
