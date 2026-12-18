@@ -63,10 +63,11 @@ h1 em{font-style:normal;color:var(--accent)}
   border-bottom:2px solid var(--line);padding-bottom:2px;margin-inline-start:18px}
 
 /* الصورة العريضة اللي بتفصل أول الصفحة عن الشغل */
-.wide{position:relative;width:100vw;margin:34px 0 0 calc(50% - 50vw);padding:0;height:clamp(200px,31vw,430px);overflow:hidden;background:var(--paper)}
+html{overflow-x:clip}
+.wide{position:relative;width:100vw;margin-inline:calc((100% - 100vw) / 2);margin-block:34px 0;padding:0;height:clamp(200px,31vw,430px);overflow:hidden;background:var(--paper)}
 .wide img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:70% 50%;
   transform:translate3d(0,0,0) scale(1.02);will-change:transform}
-@media (max-width:640px){.wide{height:46vw;margin-top:22px}}
+@media (max-width:640px){.wide{height:46vw;margin-block:22px 0}}
 @media (prefers-reduced-motion:reduce){.wide img{transform:none!important;will-change:auto}}
 
 /* sections */
