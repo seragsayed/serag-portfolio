@@ -111,34 +111,27 @@ html = html.replace(/(<ul class="fac-list" data-modifiers="1">)[\s\S]*?(<\/ul>)/
   (m, a, b) => a + '\n          ' + (prices.modItems || []).map(t => '<li>' + esc(typeof t === 'string' ? t : (t.text || '')) + '</li>').join('\n          ') + '\n        ' + b);
 
 /* ---------- الدفع ---------- */
-for (let i = 0; i < (pay.cards || []).length; i++) {
-  const card = pay.cards[i];
-  const n = i + 1;
-  const re = new RegExp('(<div class="paycard" data-pay="' + n + '">[\\s\\S]*?)(</div>\\s*</div>\\s*(?=<a class="invt"|<p class="note"|</section>))');
-  html = html.replace(re, (m, body, tail) => {
-    let b = body;
-    b = b.replace(/(<span class="payname">)[\s\S]*?(<\/span>)/, (x, o, c) => o + esc(card.name) + c);
-    b = b.replace(/(<div class="paynum"><b>)[\s\S]*?(<\/b>)/, (x, o, c) => o + esc(card.value) + c);
-    b = b.replace(/data-copy="[^"]*"/, 'data-copy="' + esc(card.value) + '"');
-    if (card.button) {
-      b = b.replace(/(<span data-c="pay_instapay_btn">)[\s\S]*?(<\/span>)/, (x, o, c) => o + esc(card.button) + c);
-    }
-    if (card.link) {
-      b = b.replace(/(<a class="paybtn" href=")[^"]*(")/, (x, o, c) => o + esc(card.link) + c);
-    }
-    // الهامش تحت الرقم
+(function(){
+  const parts = html.split('<div class="paycard" data-pay="');
+  for (let i = 1; i < parts.length; i++) {
+    const card = (pay.cards || [])[i - 1];
+    if (!card) continue;
+    let seg = parts[i];
+    seg = seg.replace(/(<span class="payname">)[\s\S]*?(<\/span>)/, (m, a, b) => a + esc(card.name) + b);
+    seg = seg.replace(/(<div class="paynum"><b>)[\s\S]*?(<\/b>)/, (m, a, b) => a + esc(card.value) + b);
+    seg = seg.replace(/data-copy="[^"]*"/, 'data-copy="' + esc(card.value) + '"');
+    if (card.link) seg = seg.replace(/(<a class="paybtn" href=")[^"]*(")/, (m, a, b) => a + esc(card.link) + b);
+    if (card.button) seg = seg.replace(/(<span data-c="pay_instapay_btn">)[\s\S]*?(<\/span>)/, (m, a, b) => a + esc(card.button) + b);
     if (card.note) {
-      if (/<p class="payhint">/.test(b)) {
-        b = b.replace(/(<p class="payhint">)[\s\S]*?(<\/p>)/, (x, o, c) => o + esc(card.note) + c);
-      } else {
-        b = b.replace(/(<\/div>\s*)$/, '<p class="payhint">' + esc(card.note) + '</p>\n        $1');
-      }
+      if (/<p class="payhint">/.test(seg)) seg = seg.replace(/(<p class="payhint">)[\s\S]*?(<\/p>)/, (m, a, b) => a + esc(card.note) + b);
+      else seg = seg.replace(/(<\/div>\s*)(?=<\/div>)/, '<p class="payhint">' + esc(card.note) + '</p>$1');
     } else {
-      b = b.replace(/<p class="payhint">[\s\S]*?<\/p>\s*/, '');
+      seg = seg.replace(/<p class="payhint">[\s\S]*?<\/p>\s*/, '');
     }
-    return b + tail;
-  });
-}
+    parts[i] = seg;
+  }
+  html = parts.join('<div class="paycard" data-pay="');
+})();
 
 /* ---------- معرض الشغل ---------- */
 function figure(it) {
