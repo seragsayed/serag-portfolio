@@ -1,6 +1,6 @@
 media:
-  input: assets/img/uploads
-  output: /img/uploads
+  input: assets/img
+  output: /img
 
 content:
   - name: site
