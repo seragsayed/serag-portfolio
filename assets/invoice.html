@@ -69,6 +69,35 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .approve-line{margin-top:14px;font-size:13.5px;line-height:1.65;font-weight:700;color:var(--ink);
   background:var(--accent-soft);border-radius:12px;padding:11px 13px}
 .code-err{margin-top:6px;font-size:12.5px;font-weight:800;color:#B3261E}
+.qrbox{grid-column:1 / -1;display:flex;align-items:center;gap:14px;border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.qrbox img{width:104px;height:104px;flex:0 0 auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.qrcap{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.7}
+.sh-det{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.sh-det .d{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper)}
+.sh-det .d span{display:block;font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.sh-det .d b{font-size:11.5px;font-weight:700}
+.sh-terms{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sh-terms .lbl{margin-bottom:2px}
+.sh-terms ul{list-style:none;margin:0;padding:0}
+.sh-terms li{font-size:11.5px;line-height:1.75;padding-right:13px;position:relative;color:var(--ink)}
+.sh-terms li::before{content:'•';position:absolute;right:0;color:var(--accent);font-weight:800}
+.qrsteps{min-width:0}
+.qrsteps ol{margin:4px 0 0;padding-right:16px}
+.qrsteps li{font-size:11.5px;line-height:1.75;color:var(--ink)}
+.sh-sign{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  border-top:1px dashed var(--line);padding-top:14px}
+.sh-sign b{font-size:15px;font-weight:800;color:var(--accent);font-style:italic}
+@media print{
+  .sheet{padding:10mm 0 0}
+  .sh-t td{padding:13px 8px}
+  .sh-det{margin-top:18px}
+  .sh-det .d{padding:10px 12px}
+  .sh-terms{margin-top:18px;padding:14px 16px}
+  .sh-terms li{line-height:1.95}
+  .sh-pay{margin-top:20px;padding:16px}
+  .qrbox{padding-top:14px;margin-top:10px}
+  .sh-foot{margin-top:16px}
+}
 .field > .field-err{display:none;margin-top:6px;margin-bottom:0;font-size:12px;font-weight:700;color:#B3261E;line-height:1.5}
 .field.bad > .field-err{display:block}
 .field.bad input,.field.bad select{border-color:#B3261E;background:#FDF3F2}
@@ -293,6 +322,7 @@ body.ok .wm{display:none}
           <tbody id="inv-rows"></tbody>
         </table>
         <div class="m-lines" id="inv-mlines"></div>
+        <div class="sh-det" id="inv-det"></div>
 
         <div class="sh-total"><span>الإجمالي</span><b id="inv-total">—</b></div>
 
@@ -301,16 +331,39 @@ body.ok .wm{display:none}
           <div id="inv-notes"></div>
         </div>
 
+        <div class="sh-terms">
+          <span class="lbl">شروط مختصرة</span>
+          <ul>
+            <li>الشغل بيبدأ بعد تأكيد التحويل واستلام سكرين شوت.</li>
+            <li>العناصر الصغيرة (تصميم واحد أو كابشن): الدفع كامل قبل البدء.</li>
+            <li>الباقات واللاندنج بيدج: دفعة مقدمة 50 بالمئة قبل البدء، والباقي عند التسليم.</li>
+            <li>أي تعديلات زيادة عن المتفق عليه بتتحسب لوحدها.</li>
+          </ul>
+        </div>
+
         <div class="sh-pay">
           <div class="pay-h">بيانات التحويل</div>
           <div class="pay-grid">
             <div data-pm="إنستا باي"><span class="lbl">إنستا باي</span><b>seragsayed29@instapay</b></div>
+            <div class="qrbox" data-pm="إنستا باي">
+              <img src="/qr-instapay.png" alt="كود QR للدفع على إنستا باي">
+              <div class="qrsteps">
+                <span class="lbl">إزاي تدفع</span>
+                <ol>
+                  <li>امسح الكود بكاميرا الموبايل — هيفتح إنستا باي بالمبلغ والعنوان جاهزين.</li>
+                  <li>أكّد التحويل من التطبيق.</li>
+                  <li>ابعت سكرين شوت التحويل على واتساب.</li>
+                </ol>
+              </div>
+            </div>
             <div data-pm="فودافون كاش"><span class="lbl">فودافون كاش</span><b>01055937072</b></div>
             <div data-pm="تحويل بنكي" class="wide"><span class="lbl">بنك مصر — اسم صاحب الحساب</span><b>سراج سيد على جوده</b></div>
             <div data-pm="تحويل بنكي" class="wide"><span class="lbl">IBAN</span><b>EG540002057605760333000068810</b></div>
             <div data-pm="تحويل بنكي"><span class="lbl">رقم الحساب</span><b>5760333000068810</b></div>
           </div>
         </div>
+
+        <div class="sh-sign"><span class="lbl">توقيع</span><b>سراج سيد</b></div>
 
         <div class="sh-foot">بعد التحويل ابعت سكرين شوت على واتساب، وبعدها الشغل بيبدأ.</div>
       </div>
@@ -367,6 +420,7 @@ body.ok .wm{display:none}
     rows:document.getElementById('inv-rows'),
     mlines:document.getElementById('inv-mlines'),
     total:document.getElementById('inv-total'),
+    det:document.getElementById('inv-det'),
     notesWrap:document.getElementById('inv-notes-wrap'),
     notesOut:document.getElementById('inv-notes')
   };
@@ -454,6 +508,18 @@ body.ok .wm{display:none}
     }).catch(function(){ el.codeErr.hidden = false; });
   }
 
+  var META = {
+    'التصميم الواحد': {d:'في يوم لاتنين', r:'جولة تعديل واحدة', k:'تصميم واحد'},
+    '12 بوست في الشهر': {d:'دفعات أسبوعية', r:'جولة تعديل واحدة', k:'12 بوست'},
+    '12 تصميم في الشهر': {d:'دفعات أسبوعية', r:'جولة تعديل واحدة', k:'12 تصميم'},
+    'باقة بداية، منصة واحدة': {d:'—', r:'—', k:'من 12 لـ16 بوست وستوري'},
+    'باقة نمو، منصتين + ريلز': {d:'—', r:'—', k:'منصتين + ريلز'},
+    'الصفحة كاملة': {d:'من 3 لـ5 أيام', r:'—', k:'صفحة واحدة'},
+    'كابشن بوست': {d:'—', r:'—', k:'كابشن واحد'},
+    '12 كابشن في الشهر': {d:'—', r:'—', k:'12 كابشن'},
+    'نصوص 5 صفحات': {d:'—', r:'—', k:'5 صفحات'},
+    'مقال SEO': {d:'—', r:'—', k:'من 800 لـ1000 كلمة'}
+  };
   function render(){
     var c = current();
     var name = el.name.value.trim();
@@ -476,6 +542,12 @@ body.ok .wm{display:none}
       '</div>';
 
     el.total.textContent = amountTxt;
+
+    var meta = META[c.s.n] || {d:'—', r:'—', k:'—'};
+    el.det.innerHTML =
+      '<div class="d"><span>التسليم</span><b>' + meta.d + '</b></div>' +
+      '<div class="d"><span>التعديلات</span><b>' + meta.r + '</b></div>' +
+      '<div class="d"><span>العدد</span><b>' + meta.k + '</b></div>';
 
     var pm = el.payway.value;
     var pmNodes = document.querySelectorAll('[data-pm]');

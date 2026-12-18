@@ -175,7 +175,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(OUT, 'img'));
 copyDir(path.join(ROOT, 'assets', 'fonts'), path.join(OUT, 'fonts'));
-for (const f of ['favicon.svg', 'og.png', 'invoice.html']) {
+for (const f of ['favicon.svg', 'og.png', 'invoice.html', 'qr-instapay.png']) {
   fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, f));
 }
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
