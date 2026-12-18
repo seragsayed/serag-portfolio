@@ -148,6 +148,11 @@ footer{padding:34px 0 26px;font-size:13.5px;color:var(--muted);text-align:center
 .pr .row:first-child{border-top:0;padding-top:2px}
 .pr .k{font-size:15px;color:var(--muted)}
 .pr .v{font-weight:800;font-size:15.5px;white-space:nowrap;letter-spacing:-.2px}
+/* جدول سعر بعملتين جنب بعض */
+.pr.p2 .row{display:grid;grid-template-columns:1fr 92px 56px;gap:8px;align-items:baseline}
+.pr.p2 .row.hd{padding:0 0 6px}
+.pr.p2 .row.hd .k,.pr.p2 .row.hd .v{font-size:12.5px;color:var(--muted);font-weight:700}
+.pr.p2 .v{font-size:14.5px;white-space:nowrap;text-align:center}
 .when{font-size:14px;color:var(--muted);margin-top:8px}
 /* accordion */
 .acc{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
@@ -311,8 +316,6 @@ html{scroll-behavior:smooth}
       <summary><span class="acc-t" data-client-title="1">شغل الجيم</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="1">كوين جيم — اهناسيا. جيم للسيدات ورياضة أطفال.</p>
-        <p class="need"><b>اللي كان محتاجه: <span data-need="1">باقات ومواعيد ورياضة أطفال في كروت واضحة، وصفحة واحدة تتبعت للعميل الجديد.</span></b></p>
-        <p class="did">اللي عملته: <span data-did="1"></span></p>
         <div class="work" data-block="1-1">
       <figure>
         <button class="shot" type="button" data-full="/img/full/prices.jpg" aria-label="كارت باقات كوين جيم: الباقات الشهرية من 250 لـ420 جنيه والحصة الواحدة 50 جنيه" style="background-image:url(/img/prices.jpg)"></button>
@@ -332,6 +335,9 @@ html{scroll-behavior:smooth}
         <a class="sitelink" href="https://queen-gym-ehnasia.surge.sh" target="_blank" rel="noopener">شوف الصفحة شغالة ↗</a>
       </figure>
         </div>
+        <p class="need"><b>اللي كان محتاجه: <span data-need="1">باقات ومواعيد ورياضة أطفال في كروت واضحة، وصفحة واحدة تتبعت للعميل الجديد.</span></b></p>
+        <p class="did">اللي عملته: <span data-did="1"></span></p>
+
       </div>
     </details>
 
@@ -339,8 +345,6 @@ html{scroll-behavior:smooth}
       <summary><span class="acc-t" data-client-title="2">شغل أكاديمية تايتنز</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="2">تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.</p>
-        <p class="need"><b>اللي كان محتاجه: <span data-need="2">أسعار الدورات والباقات في مكان واحد، وإعلان واضح لعرض السيدات.</span></b></p>
-        <p class="did">اللي عملته: <span data-did="2"></span></p>
         <h3 class="work-sub" data-block-head="2-1">تصاميم مقترحة</h3>
         <div class="work" data-block="2-1">
       <figure>
@@ -387,6 +391,9 @@ html{scroll-behavior:smooth}
         <figcaption><span class="what">ليه السباحة؟</span><span class="who">تايتنز</span></figcaption>
       </figure>
         </div>
+        <p class="need"><b>اللي كان محتاجه: <span data-need="2">أسعار الدورات والباقات في مكان واحد، وإعلان واضح لعرض السيدات.</span></b></p>
+        <p class="did">اللي عملته: <span data-did="2"></span></p>
+
       </div>
     </details>
 
@@ -394,8 +401,6 @@ html{scroll-behavior:smooth}
       <summary><span class="acc-t" data-client-title="3">شغل أكاديمية مانشستر</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="3">مانشستر — أكاديمية سباحة في الكويت، غرناطة.</p>
-        <p class="need"><b>اللي كان محتاجه: <span data-need="3">عروض وباقات وإعلانات تشغيل (إغلاق مسبح، افتتاح فرع) بشكل ثابت على الصفحة.</span></b></p>
-        <p class="did">اللي عملته: <span data-did="3"></span></p>
         <div class="work" data-block="3-1">
       <figure>
         <button class="shot" type="button" data-full="/img/full/mh-1.jpg" aria-label="إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة" style="background-image:url(/img/mh-1.jpg)"></button>
@@ -428,6 +433,9 @@ html{scroll-behavior:smooth}
         <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DaFzwwcgBiT/" target="_blank" rel="noopener">شوف البوست ↗</a>
       </figure>
         </div>
+        <p class="need"><b>اللي كان محتاجه: <span data-need="3">عروض وباقات وإعلانات تشغيل (إغلاق مسبح، افتتاح فرع) بشكل ثابت على الصفحة.</span></b></p>
+        <p class="did">اللي عملته: <span data-did="3"></span></p>
+
       </div>
     </details>
   </section>
@@ -459,89 +467,8 @@ html{scroll-behavior:smooth}
     <h2 data-c="prices_title">الأسعار</h2>
     <p class="lead" data-c="prices_lead">سعر كل خدمة لوحده. افتح الفرع اللي يخصك.</p>
 
-    <details class="acc" open>
-      <summary><span class="acc-t" data-c="prices_eg_tab">الأسعار بالجنيه المصري</span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="acc-body">
-      <ul class="svc" data-prices="مصري">
-        <li>
-          <h3>كروت وبوستات سوشيال</h3>
-          <p class="inc">بوست وستوري بنفس هوية الصفحة، مقاسات جاهزة للنشر، وجولة تعديل واحدة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">التصميم الواحد</span><span class="v"><span dir="ltr">350–500 جنيه</span></span></div>
-          <div class="row"><span class="k">12 بوست في الشهر</span><span class="v"><span dir="ltr">3,500–4,500 جنيه</span></span></div>
-          </div>
-          <p class="when">التسليم: التصميم الواحد في يوم لاتنين، والباقة على دفعات أسبوعية.</p>
-        </li>
-        <li>
-          <h3>إدارة صفحة ومحتوى</h3>
-          <p class="inc">خطة شهرية، من 12 لـ16 بوست وستوري، كابشن وجدولة ونشر، ورد على التعليقات والرسايل. الإعلانات الممولة منفصلة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">باقة بداية، منصة واحدة</span><span class="v"><span dir="ltr">4,000–5,000 جنيه</span></span></div>
-          <div class="row"><span class="k">باقة نمو، منصتين + ريلز</span><span class="v"><span dir="ltr">6,000–8,000 جنيه</span></span></div>
-          </div>
-          <p class="when">الشغل الكامل بإعلانات ممولة بيبدأ من 10,000 جنيه في الشهر.</p>
-        </li>
-        <li>
-          <h3>لاندنج بيدج بسيطة</h3>
-          <p class="inc">صفحة واحدة، موبايل أولاً، الخدمات والمواعيد وزر واتساب، وربط الدومين والاستضافة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">الصفحة كاملة</span><span class="v"><span dir="ltr">3,500–5,500 جنيه</span></span></div>
-          </div>
-          <p class="when">التسليم من 3 لـ5 أيام. الدومين والاستضافة بحساب العميل.</p>
-        </li>
-        <li>
-          <h3>كتابة محتوى</h3>
-          <p class="inc">كابشنات البوستات، نصوص الصفحة، ومقال SEO من 800 لـ1000 كلمة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">كابشن بوست</span><span class="v"><span dir="ltr">100–150 جنيه</span></span></div>
-          <div class="row"><span class="k">12 كابشن في الشهر</span><span class="v"><span dir="ltr">1,000–1,500 جنيه</span></span></div>
-          <div class="row"><span class="k">نصوص 5 صفحات</span><span class="v"><span dir="ltr">2,500–4,000 جنيه</span></span></div>
-          <div class="row"><span class="k">مقال SEO</span><span class="v"><span dir="ltr">500–800 جنيه</span></span></div>
-          </div>
-        </li>
-      </ul>
-      </div>
-    </details>
-
-    <details class="acc">
-      <summary><span class="acc-t" data-c="prices_kw_tab">الأسعار بالدينار الكويتي</span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="acc-body">
-      <ul class="svc" data-prices="خليجي">
-        <li>
-          <h3>كروت وبوستات سوشيال</h3>
-          <p class="inc">بوست وستوري بنفس هوية الصفحة، مقاسات جاهزة للنشر، وجولة تعديل واحدة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">التصميم الواحد</span><span class="v"><span dir="ltr">8–12 د.ك</span></span></div>
-          <div class="row"><span class="k">12 تصميم في الشهر</span><span class="v"><span dir="ltr">90–130 د.ك</span></span></div>
-          </div>
-          <p class="when">التسليم: التصميم الواحد في يوم لاتنين، والباقة على دفعات أسبوعية.</p>
-        </li>
-        <li>
-          <h3>إدارة صفحة ومحتوى</h3>
-          <p class="inc">خطة شهرية، من 12 لـ16 بوست وستوري، كابشن وجدولة ونشر، ورد على التعليقات والرسايل. الإعلانات الممولة منفصلة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">باقة بداية، منصة واحدة</span><span class="v"><span dir="ltr">120–180 د.ك</span></span></div>
-          </div>
-        </li>
-        <li>
-          <h3>لاندنج بيدج بسيطة</h3>
-          <p class="inc">صفحة واحدة، موبايل أولاً، الخدمات والمواعيد وزر واتساب، وربط الدومين والاستضافة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">الصفحة كاملة</span><span class="v"><span dir="ltr">90–150 د.ك</span></span></div>
-          </div>
-          <p class="when">التسليم من 3 لـ5 أيام. الدومين والاستضافة بحساب العميل.</p>
-        </li>
-        <li>
-          <h3>كتابة محتوى</h3>
-          <p class="inc">كابشنات البوستات، نصوص الصفحة، ومقال SEO من 800 لـ1000 كلمة.</p>
-          <div class="pr">
-          <div class="row"><span class="k">كابشن بوست</span><span class="v"><span dir="ltr">4–6 د.ك</span></span></div>
-          <div class="row"><span class="k">مقال SEO</span><span class="v"><span dir="ltr">25–40 د.ك</span></span></div>
-          </div>
-        </li>
-      </ul>
-      </div>
-    </details>
+    <ul class="svc" data-prices="both">
+    </ul>
 
     <details class="acc">
       <summary><span class="acc-t" data-c="prices_mod_tab">اللي بيغيّر السعر</span><span class="chev" aria-hidden="true"></span></summary>
