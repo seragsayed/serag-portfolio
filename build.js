@@ -15,8 +15,22 @@ function rebase(s) {
   s = s.replace(/https:\/\/serag-sayed\.netlify\.app/g, SITE_URL);
   s = s.replace(/https:\/\/serag-sayed\.surge\.sh/g, SITE_URL);
   if (BASE !== '/') {
+    /* srcset ممكن فيه أكتر من لينك مفصولين بفاصلة: بنشيلهم مؤقتًا، نظبط باقي اللينكات،
+       وبعدين نرجّعهم وكل لينك فيهم يتظبط لوحده */
+    var lists = [];
+    s = s.replace(/((?:data-)?srcset=")([^"]*)"/g, function (m, pre, list) {
+      lists.push(list);
+      return pre + '\u0000' + (lists.length - 1) + '\u0000"';
+    });
     s = s.replace(/(=")\/(?!\/)/g, '$1' + BASE);
     s = s.replace(/url\(\s*\//g, 'url(' + BASE);
+    s = s.replace(/((?:data-)?srcset=")\u0000(\d+)\u0000"/g, function (m, pre, i) {
+      var out = lists[+i].split(',').map(function (item) {
+        item = item.trim();
+        return (item.charAt(0) === '/' && item.indexOf('//') !== 0) ? BASE + item.slice(1) : item;
+      }).join(', ');
+      return pre + out + '"';
+    });
   }
   return s;
 }
