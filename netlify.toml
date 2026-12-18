@@ -2,5 +2,9 @@
   command = "node build.js"
   publish = "dist"
 
+# النسخة الاحتياطية على Netlify بتتبني على الجذر، والنسخة الأساسية على GitHub Pages
+# تحت /serag-portfolio/ — القيمتين دول بيخلوا كل نسخة تشتغل على عنوانها.
 [build.environment]
   NODE_VERSION = "20"
+  BASE = "/"
+  SITE_URL = "https://serag-sayed.netlify.app"
