@@ -176,6 +176,45 @@ html = html.replace(/(<ul class="svc" data-prices="مصري">)[\s\S]*?(<\/ul>)/,
   (m, a, b) => a + '\n        ' + priceCats(prices.eg) + '\n      ' + b);
 html = html.replace(/(<ul class="svc" data-prices="خليجي">)[\s\S]*?(<\/ul>)/,
   (m, a, b) => a + '\n        ' + priceCats(prices.kw) + '\n      ' + b);
+
+/* ---------- جدول السعر بعملتين: صف واحد لكل بند، جنيه و د.ك جنب بعض ---------- */
+function stripCur(v) {
+  return String(v == null ? '' : v).replace(/\s*(جنيه|ج\.م|دينار|د\.ك)\s*$/, '').trim();
+}
+function priceTable(eg, kw) {
+  const kws = (kw || []).map(r => ({ label: String(r.label || '').trim(), value: stripCur(r.value), used: false }));
+  const rows = (eg || []).map(r => {
+    const label = String(r.label || '').trim();
+    const hit = kws.find(k => !k.used && k.label === label);
+    if (hit) hit.used = true;
+    return { label: label, eg: stripCur(r.value), kw: hit ? hit.value : '' };
+  });
+  /* لو الإنجليزي/العربي اتكتبوا بصيغة مختلفة، نطابق بالترتيب لو الصف لسه فاضي */
+  (eg || []).forEach((r, i) => {
+    if (!rows[i].kw && kws[i] && !kws[i].used) { kws[i].used = true; rows[i].kw = kws[i].value; }
+  });
+  return rows;
+}
+function priceTableHTML(egCats, kwCats) {
+  return (egCats || []).map(cat => {
+    const kwCat = (kwCats || []).find(c => String(c.name || '').trim() === String(cat.name || '').trim()) || {};
+    const rows = priceTable(cat.rows, kwCat.rows);
+    const body = rows.map(r =>
+      '<div class="row"><span class="k">' + esc(r.label) + '</span>' +
+      '<span class="v" dir="ltr">' + (r.eg ? esc(r.eg) : '—') + '</span>' +
+      '<span class="v" dir="ltr">' + (r.kw ? esc(r.kw) : '—') + '</span></div>'
+    ).join('\n          ');
+    return '<li>\n          <h3>' + esc(cat.name) + '</h3>\n' +
+      (cat.inc ? '          <p class="inc">' + esc(cat.inc) + '</p>\n' : '') +
+      '          <div class="pr p2">\n          ' +
+      '<div class="row hd"><span class="k">البند</span><span class="v">جنيه</span><span class="v">د.ك</span></div>\n          ' +
+      body + '\n          </div>\n' +
+      (cat.when ? '          <p class="when">' + esc(cat.when) + '</p>\n' : '') +
+      '        </li>';
+  }).join('\n        ');
+}
+html = html.replace(/(<ul class="svc" data-prices="both">)[\s\S]*?(<\/ul>)/,
+  (m, a, b) => a + '\n        ' + priceTableHTML(prices.eg, prices.kw) + '\n      ' + b);
 html = html.replace(/(<ul class="fac-list" data-modifiers="1">)[\s\S]*?(<\/ul>)/,
   (m, a, b) => a + '\n          ' + (prices.modItems || []).map(t => '<li>' + esc(typeof t === 'string' ? t : (t.text || '')) + '</li>').join('\n          ') + '\n        ' + b);
 
@@ -223,7 +262,7 @@ function figure(it) {
   const source = hasWebp ? '<source type="image/webp" srcset="' + u(webp) + '">' : '';
   let out = '<figure>\n        <button class="shot" type="button" data-full="' + u(full) + '" aria-label="' + esc(it.alt || '') + '">'
     + '<picture>' + source + '<img src="' + u(thumb) + '" alt="" width="760" height="950" loading="' + loading + '" decoding="async" fetchpriority="' + prio + '"></picture>'
-    + '</button>\n        <figcaption><span class="what">' + esc(it.what) + '</span><span class="who">' + esc(it.who) + '</span></figcaption>';
+    + '</button>\n        <figcaption><span class="what">' + esc(it.what) + '</span></figcaption>';
   if (it.link) {
     out += '\n        <a class="sitelink" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + esc(it.linkText || 'شوف البوست ↗') + '</a>';
   }
