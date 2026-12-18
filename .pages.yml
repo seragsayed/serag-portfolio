@@ -1,0 +1,137 @@
+media:
+  input: assets/img/uploads
+  output: /img/uploads
+
+content:
+  - name: site
+    label: النصوص
+    type: file
+    path: content/site.json
+    fields:
+      - { name: brand, label: "الاسم في الهيدر", type: string }
+      - { name: avail, label: "سطر (متاح للشغل)", type: string }
+      - { name: eyebrow, label: "السطر الصغير فوق العنوان", type: string }
+      - { name: heroTitle, label: "العنوان الرئيسي — الجزء الأول", type: string }
+      - { name: heroEm, label: "العنوان الرئيسي — الجزء الأخضر", type: string }
+      - { name: heroLead, label: "الوصف تحت العنوان", type: text }
+      - { name: ctaHero, label: "زرار الواتساب (فوق)", type: string }
+      - { name: ctaGhost, label: "زرار (شوف الشغل)", type: string }
+      - { name: bestTitle, label: "عنوان (شغل مختار)", type: string }
+      - { name: bestLead, label: "وصف (شغل مختار)", type: string }
+      - { name: clientsTitle, label: "عنوان (شغل العملاء)", type: string }
+      - { name: contactTitle, label: "عنوان بلوك التواصل", type: string }
+      - { name: contactText, label: "نص بلوك التواصل", type: text }
+      - { name: footer, label: "الفوتر", type: string }
+      - { name: barCta, label: "نص الزرار الثابت تحت", type: string }
+      - { name: waLink, label: "لينك الواتساب", type: string }
+
+  - name: services
+    label: الخدمات
+    type: file
+    path: content/services.json
+    fields:
+      - { name: title, label: "عنوان القسم", type: string }
+      - name: items
+        label: "الخدمات"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "اسم الخدمة", type: string, required: true }
+          - { name: desc, label: "الوصف", type: text }
+
+  - name: prices
+    label: الأسعار
+    type: file
+    path: content/prices.json
+    fields:
+      - { name: title, label: "عنوان القسم", type: string }
+      - { name: lead, label: "الوصف تحت العنوان", type: string }
+      - { name: egTab, label: "اسم تاب الجنيه المصري", type: string }
+      - { name: kwTab, label: "اسم تاب الدينار", type: string }
+      - { name: modTab, label: "اسم تاب (اللي بيغيّر السعر)", type: string }
+      - name: eg
+        label: "الأسعار بالجنيه"
+        type: object
+        list: true
+        fields: &pricefields
+          - { name: name, label: "اسم الخدمة", type: string, required: true }
+          - { name: inc, label: "اللي داخل فيها", type: text }
+          - name: rows
+            label: "البنود والأسعار"
+            type: object
+            list: true
+            fields:
+              - { name: label, label: "البند", type: string, required: true }
+              - { name: value, label: "السعر", type: string, required: true }
+          - { name: when, label: "التسليم / ملاحظة", type: text }
+      - name: kw
+        label: "الأسعار بالدينار"
+        type: object
+        list: true
+        fields: *pricefields
+      - name: modItems
+        label: "اللي بيغيّر السعر (سطر لكل بند)"
+        type: string
+        list: true
+      - { name: deposit, label: "سطر الدفعة المقدمة", type: string }
+      - { name: note, label: "الملاحظة الصغيرة تحت القسم", type: string }
+
+  - name: pay
+    label: الدفع والفاتورة
+    type: file
+    path: content/pay.json
+    fields:
+      - { name: title, label: "عنوان القسم", type: string }
+      - { name: lead, label: "الوصف تحت العنوان", type: string }
+      - name: cards
+        label: "وسايل الدفع"
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "اسم الوسيلة", type: string, required: true }
+          - { name: value, label: "الرقم أو العنوان", type: string, required: true }
+          - { name: note, label: "الملاحظة تحتها", type: string }
+          - { name: link, label: "لينك الدفع", type: string }
+          - { name: button, label: "نص الزرار", type: string }
+      - { name: invoiceTitle, label: "عنوان بلوك الفاتورة", type: string }
+      - { name: invoiceSub, label: "وصف بلوك الفاتورة", type: string }
+
+  - name: work
+    label: الصور والشغل
+    type: file
+    path: content/work.json
+    fields:
+      - name: best
+        label: "شغل مختار"
+        type: object
+        fields:
+          - name: items
+            label: "الصور"
+            type: object
+            list: true
+            fields: &workfields
+              - { name: thumb, label: "الصورة", type: image, required: true }
+              - { name: full, label: "الصورة الكبيرة عند الضغط (اختياري)", type: image }
+              - { name: what, label: "الكابشن", type: string }
+              - { name: who, label: "اسم العميل", type: string }
+              - { name: alt, label: "وصف الصورة (لقارئ الشاشة)", type: string }
+              - { name: link, label: "لينك البوست", type: string }
+              - { name: linkText, label: "نص اللينك", type: string }
+      - name: clients
+        label: "شغل العملاء (التابات)"
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "اسم التاب", type: string, required: true }
+          - { name: sub, label: "السطر تحت الاسم", type: text }
+          - name: blocks
+            label: "المجموعات"
+            type: object
+            list: true
+            fields:
+              - { name: heading, label: "عنوان المجموعة (اختياري)", type: string }
+              - name: items
+                label: "الصور"
+                type: object
+                list: true
+                fields: *workfields
