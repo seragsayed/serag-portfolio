@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://serag-sayed.surge.sh/sitemap.xml
+Sitemap: https://serag-sayed.netlify.app/sitemap.xml
