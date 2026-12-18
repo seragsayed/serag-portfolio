@@ -1,0 +1,271 @@
+{
+  "best": {
+    "items": [
+      {
+        "thumb": "/img/best-1.jpg",
+        "full": "/img/full/best-1.jpg",
+        "alt": "إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة",
+        "what": "عرض 45/40",
+        "who": "مانشستر",
+        "link": "https://www.instagram.com/manchester.alnasr/p/DbPdwgRoQsX/",
+        "linkText": "شوف البوست ↗"
+      },
+      {
+        "thumb": "/img/best-2.jpg",
+        "full": "/img/full/best-2.jpg",
+        "alt": "كارت باقات أكاديمية مانشستر: اشتراك شهر 25 دينار، شهرين 45، و3 شهور 55، و8 كلاسات",
+        "what": "باقات 25/45/55",
+        "who": "مانشستر",
+        "link": "https://www.instagram.com/manchesteracademy.kw/p/DclK4OUjpTS/",
+        "linkText": "شوف البوست ↗"
+      },
+      {
+        "thumb": "/img/best-3.jpg",
+        "full": "/img/full/best-3.jpg",
+        "alt": "إعلان عرض الصيف من أكاديمية مانشستر: 12 حصة بـ40 د.ك بدل 60",
+        "what": "عرض الصيف",
+        "who": "مانشستر",
+        "link": "https://www.instagram.com/manchester.alnasr/p/DZ9JggJIyqa/",
+        "linkText": "شوف البوست ↗"
+      },
+      {
+        "thumb": "/img/best-4.jpg",
+        "full": "/img/full/best-4.jpg",
+        "alt": "إعلان حصص السيدات في أكاديمية مانشستر: 30 دينار لـ8 كلاسات، الاثنين والأربعاء",
+        "what": "حصص السيدات",
+        "who": "مانشستر",
+        "link": "https://www.instagram.com/manchesteracademy.kw/p/DalJ1F6MaNM/",
+        "linkText": "شوف البوست ↗"
+      },
+      {
+        "thumb": "/img/best-5.jpg",
+        "full": "/img/full/best-5.jpg",
+        "alt": "كارت تايتنز: اشتراك شهر 25 دينار، شهرين 35، و3 شهور 55، مع 12 كلاس",
+        "what": "كارت تايتنز 12 حصة",
+        "who": "تايتنز",
+        "link": "https://www.instagram.com/taitansacademykw/p/Dd0Jtf-sT23/",
+        "linkText": "شوف البوست ↗"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "title": "شغل الجيم",
+      "sub": "كوين جيم — اهناسيا. جيم للسيدات ورياضة أطفال.",
+      "blocks": [
+        {
+          "heading": "",
+          "items": [
+            {
+              "thumb": "/img/prices.jpg",
+              "full": "/img/full/prices.jpg",
+              "alt": "كارت باقات كوين جيم: الباقات الشهرية من 250 لـ420 جنيه والحصة الواحدة 50 جنيه",
+              "what": "كروت الباقات",
+              "who": "كوين جيم",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/schedule.jpg",
+              "full": "/img/full/schedule.jpg",
+              "alt": "كارت مواعيد حصص السيدات في كوين جيم: ثمان مواعيد من 10 صباحاً لـ5 م",
+              "what": "كارت المواعيد",
+              "who": "كوين جيم",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/kids.jpg",
+              "full": "/img/full/kids.jpg",
+              "alt": "كارت رياضة الأطفال: جمباز أطفال، كونغ فو، وكاراتيه",
+              "what": "كارت رياضة الأطفال",
+              "who": "كوين جيم",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/landing.jpg",
+              "full": "/img/full/landing.jpg",
+              "alt": "لاندنج بيدج كوين جيم على الموبايل: أول شاشة وشاشة الباقات",
+              "what": "لاندنج بيدج",
+              "who": "كوين جيم",
+              "link": "https://queen-gym-ehnasia.surge.sh",
+              "linkText": "شوف الصفحة شغالة ↗"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "شغل أكاديمية تايتنز",
+      "sub": "تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.",
+      "blocks": [
+        {
+          "heading": "تصاميم مقترحة",
+          "items": [
+            {
+              "thumb": "/img/prop-1.jpg",
+              "full": "/img/full/prop-1.jpg",
+              "alt": "باقات تدريب تايتنز: اشتراك شهر 25 د.ك، شهرين 35، و3 شهور 55، و12 حصة داخل كل باقة",
+              "what": "باقات في جدول واحد",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/prop-2.jpg",
+              "full": "/img/full/prop-2.jpg",
+              "alt": "دورة السباحة لتايتنز: 12 حصة في كل باقة، تدريب احترافي لجميع الأعمار",
+              "what": "بوستر بصورة سبّاح",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/prop-3.jpg",
+              "full": "/img/full/prop-3.jpg",
+              "alt": "عرض تايتنز للجمعة والسبت للسيدات: 8 حصص بـ20 د.ك، وللاثنين معًا 35 د.ك",
+              "what": "إعلان بأرقام كبيرة",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/prop-4.jpg",
+              "full": "/img/full/prop-4.jpg",
+              "alt": "إعلان حجز تايتنز: مسبح نظيف وآمن، مدربون معتمدون، برامج لكل المستويات",
+              "what": "إعلان بثلاث مميزات",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/prop-5.jpg",
+              "full": "/img/full/prop-5.jpg",
+              "alt": "كارت تايتنز للخدمات: السباحة، الجمباز، الكيك بوكسينغ، الكاراتيه",
+              "what": "شبكة الأنشطة",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            }
+          ]
+        },
+        {
+          "heading": "شغل نزل فعلاً على صفحات العملاء",
+          "items": [
+            {
+              "thumb": "/img/titans-1.jpg",
+              "full": "/img/full/titans-1.jpg",
+              "alt": "كارت تايتنز: دورة السباحة 12 حصة بأسعار 25 و35 و55 د.ك",
+              "what": "دورة السباحة",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/titans-2.jpg",
+              "full": "/img/full/titans-2.jpg",
+              "alt": "كارت تايتنز: باقات التدريب شهر وشهرين و3 شهور",
+              "what": "باقات التدريب",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/titans-3.jpg",
+              "full": "/img/full/titans-3.jpg",
+              "alt": "كارت تايتنز: عرض الجمعة والسبت للسيدات",
+              "what": "عرض الجمعة والسبت",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/titans-4.jpg",
+              "full": "/img/full/titans-4.jpg",
+              "alt": "كارت تايتنز: خطوات الحجز الثلاثة",
+              "what": "خطوات الحجز",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            },
+            {
+              "thumb": "/img/titans-5.jpg",
+              "full": "/img/full/titans-5.jpg",
+              "alt": "كارت تايتنز: ليه السباحة مفيدة للأطفال",
+              "what": "ليه السباحة؟",
+              "who": "تايتنز",
+              "link": "",
+              "linkText": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "شغل أكاديمية مانشستر",
+      "sub": "مانشستر — أكاديمية سباحة في الكويت.",
+      "blocks": [
+        {
+          "heading": "",
+          "items": [
+            {
+              "thumb": "/img/mh-1.jpg",
+              "full": "/img/full/mh-1.jpg",
+              "alt": "إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة",
+              "what": "عرض 45/40",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DbPdwgRoQsX/",
+              "linkText": "شوف البوست ↗"
+            },
+            {
+              "thumb": "/img/mh-2.jpg",
+              "full": "/img/full/mh-2.jpg",
+              "alt": "إعلان عرض الصيف من أكاديمية مانشستر: 12 حصة بـ40 د.ك بدل 60",
+              "what": "عرض الصيف",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DZ9JggJIyqa/",
+              "linkText": "شوف البوست ↗"
+            },
+            {
+              "thumb": "/img/mh-3.jpg",
+              "full": "/img/full/mh-3.jpg",
+              "alt": "غلاف عروض الشهر من أكاديمية مانشستر، بدون أسعار",
+              "what": "غلاف عروض الشهر",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DbnbwzVDVzF/",
+              "linkText": "شوف البوست ↗"
+            },
+            {
+              "thumb": "/img/mh-4.jpg",
+              "full": "/img/full/mh-4.jpg",
+              "alt": "بطاقة حجز وتواصل من أكاديمية مانشستر: أرقام فرعي غرناطة والمهبولة",
+              "what": "بطاقة حجز وتواصل",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DcYqPhMAP9A/",
+              "linkText": "شوف البوست ↗"
+            },
+            {
+              "thumb": "/img/mh-5.jpg",
+              "full": "/img/full/mh-5.jpg",
+              "alt": "إعلان إغلاق المسبح للصيانة يوم الجمعة 26/06/2026 من أكاديمية مانشستر",
+              "what": "إعلان إغلاق المسبح",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DaBHyeKuX1i/",
+              "linkText": "شوف البوست ↗"
+            },
+            {
+              "thumb": "/img/mh-6.jpg",
+              "full": "/img/full/mh-6.jpg",
+              "alt": "إعلان افتتاح فرع المهبولة الجديد من أكاديمية مانشستر",
+              "what": "افتتاح فرع المهبولة",
+              "who": "مانشستر",
+              "link": "https://www.instagram.com/manchester.alnasr/p/DaFzwwcgBiT/",
+              "linkText": "شوف البوست ↗"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

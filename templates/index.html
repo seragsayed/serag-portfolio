@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سراج سيد — تصميم سوشيال ميديا ومحتوى</title>
+<meta name="description" content="سراج سيد، مصمم سوشيال ميديا ومحتوى. كروت وبوستات، إدارة صفحات، ولاندنج بيدج بسيطة لجيمات وأكاديميات رياضية وبيزنس محلي في مصر والخليج.">
+<meta name="theme-color" content="#FBF8F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سراج سيد — تصميم سوشيال ميديا ومحتوى">
+<meta property="og:description" content="كروت وبوستات، إدارة صفحات، ولاندنج بيدج بسيطة لجيمات وأكاديميات رياضية وبيزنس محلي.">
+<meta property="og:image" content="https://serag-sayed.surge.sh/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://serag-sayed.surge.sh/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/cairo-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cairo-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cairo-400-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/cairo-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cairo-600-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/cairo-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/cairo-800-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/cairo-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{
+  --paper:#FBF8F2; --ink:#16150F; --muted:#6C6A5F; --line:#E7E0D2; --accent:#0F5B4A; --accent-soft:#E3EEE8;
+  --max:760px; --pad:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+body{
+  touch-action:manipulation;
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.7;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  padding-bottom:76px;
+}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.avail{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:5px 12px;white-space:nowrap}
+
+/* hero */
+.hero{padding:34px 0 8px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.2px}
+h1{font-size:clamp(29px,8.4vw,46px);font-weight:800;line-height:1.3;letter-spacing:-.8px;margin:12px 0 0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(15px,4.2vw,17px);color:var(--muted);margin-top:16px;max-width:38em}
+.hero p b{color:var(--ink);font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-weight:800;font-size:16px;
+  text-decoration:none;border-radius:14px;padding:15px 22px;margin-top:22px;box-shadow:0 10px 22px rgba(15,91,74,.18)}
+.cta svg{width:20px;height:20px;flex:0 0 auto}
+.cta:active{transform:translateY(1px)}
+.ghost{display:inline-block;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;
+  border-bottom:2px solid var(--line);padding-bottom:2px;margin-inline-start:18px}
+
+/* sections */
+section{padding:40px 0 0}
+h2{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.6px;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead{font-size:clamp(16px,4.4vw,19px);font-weight:600;line-height:1.6;margin-bottom:20px;text-wrap:balance}
+
+/* services */
+.svc{display:grid;gap:12px}
+.svc li{list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.svc h3{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.svc p{font-size:14.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+
+/* work */
+.work{display:grid;gap:16px}
+figure{margin:0}
+.shot{display:block;width:100%;padding:0;margin:0;font:inherit;appearance:none;border:1px solid var(--line);
+  border-radius:16px;background-color:#fff;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;
+  aspect-ratio:4/5;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.work-sub{font-size:16px;font-weight:800;margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* image viewer */
+#lb{position:fixed;inset:0;z-index:1000;background:#0b0d0f;overscroll-behavior:contain;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#lb[hidden]{display:none}
+#lb-img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(100vw,calc(100vh * 4 / 5));aspect-ratio:4/5;
+  background-size:contain;background-position:50% 50%;background-repeat:no-repeat;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#lb-close{position:absolute;top:calc(10px + env(safe-area-inset-top));inset-inline-end:10px;width:46px;height:46px;
+  border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:26px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#lb-hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;
+  color:rgba(255,255,255,.72);font-size:12.5px;pointer-events:none}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px}
+figcaption .what{font-size:15px;font-weight:800}
+figcaption .who{font-size:13.5px;color:var(--muted);font-weight:600}
+.sitelink{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--accent);
+  text-decoration:none;margin-top:2px;border-bottom:1px solid var(--accent-soft)}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* contact */
+.contact{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 20px 22px}
+.contact h3{font-size:clamp(20px,5.6vw,25px);font-weight:800;line-height:1.35;letter-spacing:-.4px}
+.contact p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.contact .cta{margin-top:18px;width:100%;justify-content:center}
+.num{display:block;text-align:center;font-size:15px;font-weight:600;color:var(--muted);margin-top:12px;direction:ltr}
+
+footer{padding:34px 0 26px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* fixed mobile bar */
+.bar{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:10px 16px 14px;
+  background:linear-gradient(to top,var(--paper) 62%,rgba(251,248,242,0));display:flex;justify-content:center}
+.bar a{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:var(--max);
+  background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;
+  border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,91,74,.22)}
+.bar svg{width:19px;height:19px}
+
+/* prices */
+.inc{font-size:14px;color:var(--muted);margin-top:5px;line-height:1.6}
+.pr{margin-top:10px}
+.pr .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.pr .row:first-child{border-top:0;padding-top:2px}
+.pr .k{font-size:14px;color:var(--muted)}
+.pr .v{font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:-.2px}
+.when{font-size:13px;color:var(--muted);margin-top:8px}
+/* accordion */
+.acc{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:18px;min-height:58px;font-weight:800;font-size:17px;letter-spacing:-.2px;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:active{background:#FAF6EE}
+.chev{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--accent-soft);position:relative}
+.chev::before,.chev::after{content:"";position:absolute;background:var(--accent);border-radius:2px;transition:transform .18s ease,opacity .18s ease}
+.chev::before{width:12px;height:2px;top:12px;left:7px}
+.chev::after{width:2px;height:12px;top:7px;left:12px}
+details[open] .chev::after{transform:scaleY(0);opacity:0}
+details[open] summary{border-bottom:1px solid var(--line)}
+.acc-body{padding:14px 16px 16px}
+.acc-body .svc{gap:10px}
+.acc-body .svc li{background:var(--paper);border-color:#E9E2D4;padding:14px 16px}
+.fac-list li{font-size:14px;color:var(--muted);margin-right:16px;margin-bottom:5px;list-style:disc;line-height:1.6}
+.dep{font-size:14px;font-weight:600;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+
+.csub{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.acc-body .work{gap:14px}
+#best .work{margin-top:4px}
+
+@media (min-width:720px){
+  body{padding-bottom:0}
+  .bar{display:none}
+  .hero{padding-top:52px}
+  .svc{grid-template-columns:1fr 1fr}
+  .work{grid-template-columns:1fr 1fr;gap:22px}
+  .contact{padding:30px 28px 26px}
+  .contact .cta{width:auto}
+}
+/* payment */
+.paycard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.paytop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.payname{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.paybtn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#fff;
+  text-decoration:none;font-weight:800;font-size:15.5px;border-radius:14px;padding:14px 18px;
+  box-shadow:0 8px 20px rgba(15,91,74,.18)}
+.paybtn:active{transform:translateY(1px)}
+.paybtn svg{width:17px;height:17px;flex:0 0 auto}
+.paynum{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--accent-soft);border-radius:14px;padding:9px 14px}
+.paynum b{direction:ltr;unicode-bidi:isolate;font-weight:800;font-size:14.5px;color:var(--accent);
+  white-space:nowrap;overflow-wrap:anywhere}
+.copy{appearance:none;border:0;background:transparent;padding:0;width:20px;height:20px;
+  display:grid;place-items:center;color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.copy svg{width:15px;height:15px;display:block}
+.copy .ok{display:none}
+.copy.done .ic{display:none}
+.copy.done .ok{display:block}
+.paycard + .paycard{margin-top:12px}
+.payhint{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+.invt{display:flex;flex-direction:column;gap:2px;margin-top:12px;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;text-decoration:none}
+.invt-t{font-size:15.5px;font-weight:800;color:var(--accent)}
+.invt-s{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot"></span> <span data-c="brand">سراج سيد</span></div>
+    <div class="avail" data-c="avail">متاح للشغل</div>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow" data-c="hero_eyebrow">تصميم سوشيال ميديا · إدارة صفحات · لاندنج بيدج</div>
+    <h1><span data-c="hero_title_1">بصمّم شكل ومحتوى الصفحة اللي</span> <em data-c="hero_title_em">بيخلّي العميل يثق ويكلّمك</em>.</h1>
+    <p data-c="hero_lead">أنا سراج سيد، مصمم سوشيال ميديا ومحتوى. بشتغل مع جيمات وأكاديميات رياضية في مصر والكويت، وبنفس الطريقة بظبّط صفحة أي بيزنس محلي عايز يبان مرتب.</p>
+    <a class="cta" href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.11.07-1.79-.11a13.9 13.9 0 0 1-3.98-2.36 11.3 11.3 0 0 1-2.36-3.11c-.25-.43-.53-1.24-.53-2.06 0-.82.43-1.22.58-1.39.15-.17.33-.21.44-.21.11 0 .22 0 .32.01.1 0 .24-.04.38.29.14.33.48 1.15.52 1.23.04.08.07.18.01.29-.06.11-.09.18-.18.28-.09.1-.19.22-.27.3-.09.08-.18.17-.08.34.1.17.45.74.97 1.2.66.59 1.22.77 1.39.86.17.09.27.07.37-.04.1-.11.43-.5.55-.67.12-.17.24-.14.4-.08.16.06 1.03.49 1.21.58.18.09.3.13.34.2.04.08.04.46-.2 1.14Z"/></svg>
+      <span data-c="cta_hero">كلّمني على واتساب</span>
+    </a>
+    <a class="ghost" href="#best" data-c="cta_ghost">شوف الشغل</a>
+  </div>
+
+  <section id="best">
+    <h2 data-c="best_title">شغل مختار</h2>
+    <p class="lead" data-c="best_lead">نماذج من شغل نزل فعلاً على صفحات العملاء</p>
+    <div class="work" data-work="best">
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/best-1.jpg" aria-label="إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة" style="background-image:url(/img/best-1.jpg)"></button>
+        <figcaption><span class="what">عرض 45/40</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DbPdwgRoQsX/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/best-2.jpg" aria-label="كارت باقات أكاديمية مانشستر: اشتراك شهر 25 دينار، شهرين 45، و3 شهور 55، و8 كلاسات" style="background-image:url(/img/best-2.jpg)"></button>
+        <figcaption><span class="what">باقات 25/45/55</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchesteracademy.kw/p/DclK4OUjpTS/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/best-3.jpg" aria-label="إعلان عرض الصيف من أكاديمية مانشستر: 12 حصة بـ40 د.ك بدل 60" style="background-image:url(/img/best-3.jpg)"></button>
+        <figcaption><span class="what">عرض الصيف</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DZ9JggJIyqa/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/best-4.jpg" aria-label="إعلان حصص السيدات في أكاديمية مانشستر: 30 دينار لـ8 كلاسات، الاثنين والأربعاء" style="background-image:url(/img/best-4.jpg)"></button>
+        <figcaption><span class="what">حصص السيدات</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchesteracademy.kw/p/DalJ1F6MaNM/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/best-5.jpg" aria-label="كارت تايتنز: اشتراك شهر 25 دينار، شهرين 35، و3 شهور 55، مع 12 كلاس" style="background-image:url(/img/best-5.jpg)"></button>
+        <figcaption><span class="what">كارت تايتنز 12 حصة</span><span class="who">تايتنز</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/taitansacademykw/p/Dd0Jtf-sT23/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+    </div>
+  </section>
+
+  <section id="clients">
+    <h2 data-c="clients_title">شغل العملاء</h2>
+
+    <details class="acc" data-client="1">
+      <summary><span class="acc-t" data-client-title="1">شغل الجيم</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="csub" data-csub="1">كوين جيم — اهناسيا. جيم للسيدات ورياضة أطفال.</p>
+        <div class="work" data-block="1-1">
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prices.jpg" aria-label="كارت باقات كوين جيم: الباقات الشهرية من 250 لـ420 جنيه والحصة الواحدة 50 جنيه" style="background-image:url(/img/prices.jpg)"></button>
+        <figcaption><span class="what">كروت الباقات</span><span class="who">كوين جيم</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/schedule.jpg" aria-label="كارت مواعيد حصص السيدات في كوين جيم: ثمان مواعيد من 10 صباحاً لـ5 م" style="background-image:url(/img/schedule.jpg)"></button>
+        <figcaption><span class="what">كارت المواعيد</span><span class="who">كوين جيم</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/kids.jpg" aria-label="كارت رياضة الأطفال: جمباز أطفال، كونغ فو، وكاراتيه" style="background-image:url(/img/kids.jpg)"></button>
+        <figcaption><span class="what">كارت رياضة الأطفال</span><span class="who">كوين جيم</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/landing.jpg" aria-label="لاندنج بيدج كوين جيم على الموبايل: أول شاشة وشاشة الباقات" style="background-image:url(/img/landing.jpg)"></button>
+        <figcaption><span class="what">لاندنج بيدج</span><span class="who">كوين جيم</span></figcaption>
+        <a class="sitelink" href="https://queen-gym-ehnasia.surge.sh" target="_blank" rel="noopener">شوف الصفحة شغالة ↗</a>
+      </figure>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc" data-client="2">
+      <summary><span class="acc-t" data-client-title="2">شغل أكاديمية تايتنز</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="csub" data-csub="2">تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.</p>
+        <h3 class="work-sub" data-block-head="2-1">تصاميم مقترحة</h3>
+        <div class="work" data-block="2-1">
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prop-1.jpg" aria-label="باقات تدريب تايتنز: اشتراك شهر 25 د.ك، شهرين 35، و3 شهور 55، و12 حصة داخل كل باقة" style="background-image:url(/img/prop-1.jpg)"></button>
+        <figcaption><span class="what">باقات في جدول واحد</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prop-2.jpg" aria-label="دورة السباحة لتايتنز: 12 حصة في كل باقة، تدريب احترافي لجميع الأعمار" style="background-image:url(/img/prop-2.jpg)"></button>
+        <figcaption><span class="what">بوستر بصورة سبّاح</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prop-3.jpg" aria-label="عرض تايتنز للجمعة والسبت للسيدات: 8 حصص بـ20 د.ك، وللاثنين معًا 35 د.ك" style="background-image:url(/img/prop-3.jpg)"></button>
+        <figcaption><span class="what">إعلان بأرقام كبيرة</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prop-4.jpg" aria-label="إعلان حجز تايتنز: مسبح نظيف وآمن، مدربون معتمدون، برامج لكل المستويات" style="background-image:url(/img/prop-4.jpg)"></button>
+        <figcaption><span class="what">إعلان بثلاث مميزات</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/prop-5.jpg" aria-label="كارت تايتنز للخدمات: السباحة، الجمباز، الكيك بوكسينغ، الكاراتيه" style="background-image:url(/img/prop-5.jpg)"></button>
+        <figcaption><span class="what">شبكة الأنشطة</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+        </div>
+        <h3 class="work-sub" data-block-head="2-2">شغل نزل فعلاً على صفحات العملاء</h3>
+        <div class="work" data-block="2-2">
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/titans-1.jpg" aria-label="كارت تايتنز: دورة السباحة 12 حصة بأسعار 25 و35 و55 د.ك" style="background-image:url(/img/titans-1.jpg)"></button>
+        <figcaption><span class="what">دورة السباحة</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/titans-2.jpg" aria-label="كارت تايتنز: باقات التدريب شهر وشهرين و3 شهور" style="background-image:url(/img/titans-2.jpg)"></button>
+        <figcaption><span class="what">باقات التدريب</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/titans-3.jpg" aria-label="كارت تايتنز: عرض الجمعة والسبت للسيدات" style="background-image:url(/img/titans-3.jpg)"></button>
+        <figcaption><span class="what">عرض الجمعة والسبت</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/titans-4.jpg" aria-label="كارت تايتنز: خطوات الحجز الثلاثة" style="background-image:url(/img/titans-4.jpg)"></button>
+        <figcaption><span class="what">خطوات الحجز</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/titans-5.jpg" aria-label="كارت تايتنز: ليه السباحة مفيدة للأطفال" style="background-image:url(/img/titans-5.jpg)"></button>
+        <figcaption><span class="what">ليه السباحة؟</span><span class="who">تايتنز</span></figcaption>
+      </figure>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc" data-client="3">
+      <summary><span class="acc-t" data-client-title="3">شغل أكاديمية مانشستر</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="csub" data-csub="3">مانشستر — أكاديمية سباحة في الكويت.</p>
+        <div class="work" data-block="3-1">
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-1.jpg" aria-label="إعلان عرض خاص من أكاديمية مانشستر: 45 د.ك للشخص الواحد و40 د.ك للأخوة" style="background-image:url(/img/mh-1.jpg)"></button>
+        <figcaption><span class="what">عرض 45/40</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DbPdwgRoQsX/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-2.jpg" aria-label="إعلان عرض الصيف من أكاديمية مانشستر: 12 حصة بـ40 د.ك بدل 60" style="background-image:url(/img/mh-2.jpg)"></button>
+        <figcaption><span class="what">عرض الصيف</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DZ9JggJIyqa/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-3.jpg" aria-label="غلاف عروض الشهر من أكاديمية مانشستر، بدون أسعار" style="background-image:url(/img/mh-3.jpg)"></button>
+        <figcaption><span class="what">غلاف عروض الشهر</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DbnbwzVDVzF/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-4.jpg" aria-label="بطاقة حجز وتواصل من أكاديمية مانشستر: أرقام فرعي غرناطة والمهبولة" style="background-image:url(/img/mh-4.jpg)"></button>
+        <figcaption><span class="what">بطاقة حجز وتواصل</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DcYqPhMAP9A/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-5.jpg" aria-label="إعلان إغلاق المسبح للصيانة يوم الجمعة 26/06/2026 من أكاديمية مانشستر" style="background-image:url(/img/mh-5.jpg)"></button>
+        <figcaption><span class="what">إعلان إغلاق المسبح</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DaBHyeKuX1i/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+      <figure>
+        <button class="shot" type="button" data-full="/img/full/mh-6.jpg" aria-label="إعلان افتتاح فرع المهبولة الجديد من أكاديمية مانشستر" style="background-image:url(/img/mh-6.jpg)"></button>
+        <figcaption><span class="what">افتتاح فرع المهبولة</span><span class="who">مانشستر</span></figcaption>
+        <a class="sitelink" href="https://www.instagram.com/manchester.alnasr/p/DaFzwwcgBiT/" target="_blank" rel="noopener">شوف البوست ↗</a>
+      </figure>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section>
+    <h2 data-c="services_title">اللي بعمله</h2>
+    <ul class="svc" data-list="services">
+      <li>
+        <h3>كروت وبوستات سوشيال</h3>
+        <p>الباقات، المواعيد، العروض، والستوريز — بنفس هوية الصفحة، وجاهزة للنشر.</p>
+      </li>
+      <li>
+        <h3>إدارة صفحة ومحتوى</h3>
+        <p>خطة شهرية، كابشن، وترتيب البوستات، والصفحة تفضل شغالة من غير ما تقعد عليها.</p>
+      </li>
+      <li>
+        <h3>لاندنج بيدج بسيطة</h3>
+        <p>صفحة واحدة فيها الخدمات والمواعيد وزر واتساب للحجز، وتتبعت في أي مكان.</p>
+      </li>
+      <li>
+        <h3>كتابة محتوى</h3>
+        <p>نصوص الصفحة والمنشورات بلغة العميل، مع خبرة سابقة في كتابة محتوى SEO.</p>
+      </li>
+    </ul>
+  </section>
+
+  
+  <section id="prices">
+    <h2 data-c="prices_title">الأسعار</h2>
+    <p class="lead" data-c="prices_lead">سعر كل خدمة لوحده. افتح الفرع اللي يخصك.</p>
+
+    <details class="acc">
+      <summary><span class="acc-t" data-c="prices_eg_tab">الأسعار بالجنيه المصري</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+      <ul class="svc" data-prices="مصري">
+        <li>
+          <h3>كروت وبوستات سوشيال</h3>
+          <p class="inc">بوست وستوري بنفس هوية الصفحة، مقاسات جاهزة للنشر، وجولة تعديل واحدة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">التصميم الواحد</span><span class="v"><span dir="ltr">350–500 جنيه</span></span></div>
+          <div class="row"><span class="k">12 بوست في الشهر</span><span class="v"><span dir="ltr">3,500–4,500 جنيه</span></span></div>
+          </div>
+          <p class="when">التسليم: التصميم الواحد في يوم لاتنين، والباقة على دفعات أسبوعية.</p>
+        </li>
+        <li>
+          <h3>إدارة صفحة ومحتوى</h3>
+          <p class="inc">خطة شهرية، من 12 لـ16 بوست وستوري، كابشن وجدولة ونشر، ورد على التعليقات والرسايل. الإعلانات الممولة منفصلة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">باقة بداية، منصة واحدة</span><span class="v"><span dir="ltr">4,000–5,000 جنيه</span></span></div>
+          <div class="row"><span class="k">باقة نمو، منصتين + ريلز</span><span class="v"><span dir="ltr">6,000–8,000 جنيه</span></span></div>
+          </div>
+          <p class="when">الشغل الكامل بإعلانات ممولة بيبدأ من 10,000 جنيه في الشهر.</p>
+        </li>
+        <li>
+          <h3>لاندنج بيدج بسيطة</h3>
+          <p class="inc">صفحة واحدة، موبايل أولاً، الخدمات والمواعيد وزر واتساب، وربط الدومين والاستضافة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">الصفحة كاملة</span><span class="v"><span dir="ltr">3,500–5,500 جنيه</span></span></div>
+          </div>
+          <p class="when">التسليم من 3 لـ5 أيام. الدومين والاستضافة بحساب العميل.</p>
+        </li>
+        <li>
+          <h3>كتابة محتوى</h3>
+          <p class="inc">كابشنات البوستات، نصوص الصفحة، ومقال SEO من 800 لـ1000 كلمة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">كابشن بوست</span><span class="v"><span dir="ltr">100–150 جنيه</span></span></div>
+          <div class="row"><span class="k">12 كابشن في الشهر</span><span class="v"><span dir="ltr">1,000–1,500 جنيه</span></span></div>
+          <div class="row"><span class="k">نصوص 5 صفحات</span><span class="v"><span dir="ltr">2,500–4,000 جنيه</span></span></div>
+          <div class="row"><span class="k">مقال SEO</span><span class="v"><span dir="ltr">500–800 جنيه</span></span></div>
+          </div>
+        </li>
+      </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-t" data-c="prices_kw_tab">أسعار الخليج بالدينار</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+      <ul class="svc" data-prices="خليجي">
+        <li>
+          <h3>كروت وبوستات سوشيال</h3>
+          <p class="inc">بوست وستوري بنفس هوية الصفحة، مقاسات جاهزة للنشر، وجولة تعديل واحدة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">التصميم الواحد</span><span class="v"><span dir="ltr">8–12 د.ك</span></span></div>
+          <div class="row"><span class="k">12 تصميم في الشهر</span><span class="v"><span dir="ltr">90–130 د.ك</span></span></div>
+          </div>
+          <p class="when">التسليم: التصميم الواحد في يوم لاتنين، والباقة على دفعات أسبوعية.</p>
+        </li>
+        <li>
+          <h3>إدارة صفحة ومحتوى</h3>
+          <p class="inc">خطة شهرية، من 12 لـ16 بوست وستوري، كابشن وجدولة ونشر، ورد على التعليقات والرسايل. الإعلانات الممولة منفصلة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">باقة بداية، منصة واحدة</span><span class="v"><span dir="ltr">120–180 د.ك</span></span></div>
+          </div>
+        </li>
+        <li>
+          <h3>لاندنج بيدج بسيطة</h3>
+          <p class="inc">صفحة واحدة، موبايل أولاً، الخدمات والمواعيد وزر واتساب، وربط الدومين والاستضافة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">الصفحة كاملة</span><span class="v"><span dir="ltr">90–150 د.ك</span></span></div>
+          </div>
+          <p class="when">التسليم من 3 لـ5 أيام. الدومين والاستضافة بحساب العميل.</p>
+        </li>
+        <li>
+          <h3>كتابة محتوى</h3>
+          <p class="inc">كابشنات البوستات، نصوص الصفحة، ومقال SEO من 800 لـ1000 كلمة.</p>
+          <div class="pr">
+          <div class="row"><span class="k">كابشن بوست</span><span class="v"><span dir="ltr">4–6 د.ك</span></span></div>
+          <div class="row"><span class="k">مقال SEO</span><span class="v"><span dir="ltr">25–40 د.ك</span></span></div>
+          </div>
+        </li>
+      </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="acc-t" data-c="prices_mod_tab">اللي بيغيّر السعر</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ul class="fac-list" data-modifiers="1">
+          <li>مراجعة زيادة بعد الجولة المجانية: من <span dir="ltr">150</span> لـ<span dir="ltr">250</span> جنيه، أو 15 بالمئة من قيمة الشغل.</li>
+          <li>استعجال، تسليم أقل من 48 ساعة: زيادة 30 لـ40 بالمئة.</li>
+          <li>نسخة إنجليزية جانب العربي: زيادة 25 لـ30 بالمئة.</li>
+          <li>تصوير فوتوغرافي: بيتسعّر لوحده حسب المكان والساعات.</li>
+        </ul>
+        <p class="dep" data-c="prices_dep">دفعة مقدمة 50 بالمئة قبل البدء، والباقي عند التسليم.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="pay">
+      <h2 data-c="pay_title">الدفع</h2>
+      <p class="lead" data-c="pay_lead">حوّل على أي وسيلة من دول، وابعتلي سكرين شوت التحويل على واتساب وأنا أبدأ.</p>
+      <div class="paycard" data-pay="1">
+        <div class="paytop">
+          <span class="payname">إنستا باي</span>
+        </div>
+        <a class="paybtn" href="https://ipn.eg/S/seragsayed1997/instapay/8r3Rtr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          <span data-c="pay_instapay_btn">ادفع على إنستا باي</span>
+        </a>
+        <div class="paynum"><b>seragsayed1997@instapay</b><button class="copy" type="button" data-copy="seragsayed1997@instapay" aria-label="انسخ عنوان إنستا باي">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </button></div>
+      </div>
+      <div class="paycard" data-pay="2">
+        <div class="paytop">
+          <span class="payname">فودافون كاش</span>
+        </div>
+        <div class="paynum"><b>01055937072</b><button class="copy" type="button" data-copy="01055937072" aria-label="انسخ رقم فودافون كاش">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </button></div>
+        <p class="payhint">حوّل على الرقم ده من تطبيق فودافون كاش</p>
+      </div>
+      <a class="invt" href="/invoice.html">
+      <span class="invt-t" data-c="invoices_title">استخرج فاتورتك</span>
+      <span class="invt-s" data-c="invoices_sub">اكتب اسمك واختار الخدمة، والفاتورة تطلع جاهزة للطباعة</span>
+    </a>
+    <p class="note" data-c="prices_note">الأسعار بالجنيه المصري.</p>
+    </section>
+
+  <div class="contact">
+    <h3 data-c="contact_title">تحب نظبّط صفحتك؟</h3>
+    <p data-c="contact_text">ابعتلي على واتساب وقوللي نوع البيزنس وإيه اللي محتاجه. بشتغل أونلاين مع عملاء في مصر والخليج.</p>
+  </div>
+
+  <footer data-c="footer">سراج سيد · تصميم سوشيال ميديا ومحتوى</footer>
+</div>
+
+<div class="bar">
+  <a href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%AA%D9%81%D9%88%D9%84%D9%8A%D9%88%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B4%D8%BA%D9%84">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.11.07-1.79-.11a13.9 13.9 0 0 1-3.98-2.36 11.3 11.3 0 0 1-2.36-3.11c-.25-.43-.53-1.24-.53-2.06 0-.82.43-1.22.58-1.39.15-.17.33-.21.44-.21.11 0 .22 0 .32.01.1 0 .24-.04.38.29.14.33.48 1.15.52 1.23.04.08.07.18.01.29-.06.11-.09.18-.18.28-.09.1-.19.22-.27.3-.09.08-.18.17-.08.34.1.17.45.74.97 1.2.66.59 1.22.77 1.39.86.17.09.27.07.37-.04.1-.11.43-.5.55-.67.12-.17.24-.14.4-.08.16.06 1.03.49 1.21.58.18.09.3.13.34.2.04.08.04.46-.2 1.14Z"/></svg>
+    <span data-c="cta_bottom">كلّمني على واتساب</span>
+  </a>
+</div>
+
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <div id="lb-img"></div>
+  <button id="lb-close" type="button" aria-label="إغلاق">&times;</button>
+  <div id="lb-hint">دوس برة الصورة للإغلاق</div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), box=document.getElementById('lb-img'), closeBtn=document.getElementById('lb-close');
+  function lock(on){
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  function open(b){
+    box.style.backgroundImage = 'url("' + b.getAttribute('data-full') + '")';
+    lb.hidden = false; lock(true);
+    closeBtn.focus({preventScroll:true});
+  }
+  function close(){ lb.hidden = true; box.style.backgroundImage = ''; lock(false); }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button.shot') : null;
+    if(b){ e.preventDefault(); open(b); }
+  });
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target === closeBtn){ close(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !lb.hidden){ close(); }
+  });
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+})();
+</script>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click', async function(){
+    var t=b.dataset.copy;
+    try{ await navigator.clipboard.writeText(t); }
+    catch(e){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    b.classList.add('done'); setTimeout(function(){ b.classList.remove('done'); }, 1400);
+  });
+});
+</script>
+
+</body>
+</html>
