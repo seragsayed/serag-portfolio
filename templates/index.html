@@ -235,6 +235,42 @@ html{scroll-behavior:smooth}
 .quote{margin-top:16px;background:var(--accent-soft);border-radius:22px;padding:22px 20px}
 .quote p{font-size:15.5px;font-weight:600;line-height:1.8;color:var(--ink);white-space:pre-line}
 .quote .who{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:12px}
+
+/* preview-6: شريط الخدمات — فاصل رفيع بين صورة الهيرو والشغل، بألوان الموقع */
+.ticker{background:var(--ink);color:var(--paper);padding:11px 0;overflow:hidden;
+  width:100vw;margin-inline:calc((100% - 100vw) / 2);margin-block:0;
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.ticker .vp{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent)}
+.ticker .in{display:flex;align-items:center;width:max-content;gap:18px;white-space:nowrap;
+  font-size:11.5px;font-weight:700;letter-spacing:.09em;line-height:1.45;
+  animation:run 80s linear infinite;will-change:transform}
+.ticker .in .r{width:1px;height:11px;background:currentColor;opacity:.35;flex:0 0 auto}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(min-width:760px){
+  .ticker{padding:14px 0}
+  .ticker .in{font-size:12.5px;gap:22px}
+  .ticker .in .r{height:12px}
+}
+@media(prefers-reduced-motion:reduce){.ticker .in{animation:none}}
+
+/* preview-7: عناوين شغل العملاء أوضح، وكل كارت مقفول لحد ما يتفتح */
+#clients .acc summary{background:var(--accent-soft);font-size:19px;letter-spacing:-.3px;padding:20px 18px}
+#clients .acc summary:active{background:var(--accent-soft)}
+#clients .acc summary .chev{width:30px;height:30px;background:#fff}
+@media(min-width:720px){#clients .acc summary{font-size:21px;padding:22px 20px}}
+/* العلامة: سهم لتحت في نص الدايرة بالظبط، بيلف لفوق لما الكارت يتفتح */
+.chev{display:grid;place-items:center;position:relative;transition:transform .22s ease}
+.chev::before,.chev::after{content:"";position:absolute;top:50%;left:50%;
+  width:10px;height:2px;background:var(--accent);border-radius:2px;transform-origin:50% 50%}
+.chev::before{transform:translate(-50%,-50%) rotate(45deg);margin-left:-3.5px}
+.chev::after{transform:translate(-50%,-50%) rotate(-45deg);margin-left:3.5px}
+details[open] .chev{transform:rotate(180deg)}
+details[open] .chev::after{transform:translate(-50%,-50%) rotate(-45deg);opacity:1}
+#clients .acc summary .chev::before,
+#clients .acc summary .chev::after{width:11px}
+#clients .acc summary .chev::before{margin-left:-3.9px}
+#clients .acc summary .chev::after{margin-left:3.9px}
 </style>
 </head>
 <body>
@@ -276,6 +312,7 @@ html{scroll-behavior:smooth}
       </picture>
     </div>
   </section>
+<div class="ticker" aria-hidden="true"><div class="vp"><div class="in"><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i><span>كروت وبوستات</span><i class="r"></i><span>إدارة صفحة ومحتوى</span><i class="r"></i><span>لاندنج بيدج</span><i class="r"></i><span>كتابة محتوى</span><i class="r"></i></div></div></div>
 
   <section id="best">
     <h2 data-c="best_title">شغل مختار</h2>
@@ -312,7 +349,7 @@ html{scroll-behavior:smooth}
   <section id="clients">
     <h2 data-c="clients_title">شغل العملاء</h2>
 
-    <details class="acc" data-client="1" open>
+    <details class="acc" data-client="1">
       <summary><span class="acc-t" data-client-title="1">شغل الجيم</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="1">كوين جيم — اهناسيا. جيم للسيدات ورياضة أطفال.</p>
@@ -341,7 +378,7 @@ html{scroll-behavior:smooth}
       </div>
     </details>
 
-    <details class="acc" data-client="2" open>
+    <details class="acc" data-client="2">
       <summary><span class="acc-t" data-client-title="2">شغل أكاديمية تايتنز</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="2">تايتنز أكاديمي — أكاديمية رياضية في الكويت، حولي.</p>
@@ -397,7 +434,7 @@ html{scroll-behavior:smooth}
       </div>
     </details>
 
-    <details class="acc" data-client="3" open>
+    <details class="acc" data-client="3">
       <summary><span class="acc-t" data-client-title="3">شغل أكاديمية مانشستر</span><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="csub" data-csub="3">مانشستر — أكاديمية سباحة في الكويت، غرناطة.</p>
